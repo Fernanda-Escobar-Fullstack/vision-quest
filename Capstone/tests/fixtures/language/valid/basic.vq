@@ -1,0 +1,6 @@
+let attempts = 3;
+
+while (attempts > 0) {
+    print(attempts);
+    attempts = attempts - 1;
+}

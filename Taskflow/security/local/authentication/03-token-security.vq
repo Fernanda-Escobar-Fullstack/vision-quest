@@ -1,0 +1,16 @@
+// Legacy example uses localStorage; main cookie-based login is separate.
+let result = check "Browser token storage" {
+  use authentication.token_security;
+  source "frontend/src";
+  options { inspect_frontend: true; }
+  expect { tokens_exposed: false; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

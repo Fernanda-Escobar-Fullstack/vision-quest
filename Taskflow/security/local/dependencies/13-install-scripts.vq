@@ -1,0 +1,16 @@
+// Backend npm lifecycle scripts
+let result = check "Backend npm lifecycle scripts" {
+  use dependencies.install_scripts;
+  source "backend";
+  options { package_manager: "npm"; }
+  expect { risky_install_scripts: 0; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

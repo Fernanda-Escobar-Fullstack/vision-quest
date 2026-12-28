@@ -1,0 +1,5 @@
+let maxAttempts = 3;
+let multiplier = 2;
+let total = 6;
+print(6);
+print(20);

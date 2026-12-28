@@ -1,0 +1,16 @@
+// Health JSON sensitive fields
+let result = check "Health JSON sensitive fields" {
+  use api.sensitive_data;
+  target "http://127.0.0.1:3001/api/health";
+  options { sensitive_fields: ["password", "access_token", "session_token"]; }
+  expect { sensitive_data_exposed: false; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

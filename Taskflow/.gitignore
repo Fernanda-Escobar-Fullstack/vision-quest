@@ -1,0 +1,10 @@
+node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+backend/data/
+.visionquest/
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store

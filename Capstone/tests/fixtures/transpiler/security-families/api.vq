@@ -1,0 +1,9 @@
+// Reads recorded security results without claiming to perform a new scan.
+let outcome = check "sample-api" { use api.authentication_required; source "source/safe.ts";target "http://127.0.0.1:3333/"; options { method: "GET"; } expect { unauthenticated_denied: true; } };
+let risk = outcome.findings_count * 3;
+if (outcome.status == "NOT_VERIFIED" && risk == 6) { print("review"); }
+print(outcome.evidence_refs);
+print(outcome.finding_refs);
+print(outcome.origin);
+print(outcome.execution_status);
+assert(outcome.status != "PASS");

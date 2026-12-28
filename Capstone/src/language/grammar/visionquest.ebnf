@@ -1,0 +1,102 @@
+// Vision Quest language grammar | v1.0
+// EBNF notation: = definition; | alternative; [] optional; {} repetition.
+// ? ... ? denotes a lexical character class in plain English.
+// The Lexer and Parser are implemented in TypeScript; this is a specification.
+// Semantic rules, registered verifier contracts and authorization are validated in code.
+
+// Imports are top-level only and expand at their original position, once per resolved file.
+program = { import_statement | statement } ;
+import_statement = "import", string_literal, ";" ;
+
+statement = variable_declaration
+          | assignment_statement
+          | if_statement
+          | while_statement
+          | print_statement
+          | assert_statement ;
+
+variable_declaration = "let", identifier, "=", expression, ";" ;
+assignment_statement = identifier, "=", expression, ";" ;
+if_statement = "if", "(", expression, ")", block, [ "else", block ] ;
+while_statement = "while", "(", expression, ")", block ;
+print_statement = "print", "(", expression, ")", ";" ;
+assert_statement = "assert", "(", expression, ")", ";" ;
+block = "{", { statement }, "}" ;
+
+// Operator precedence follows the rule chain: OR, AND, equality, comparison, addition, multiplication, unary.
+expression = logical_or_expression ;
+logical_or_expression = logical_and_expression, { "||", logical_and_expression } ;
+logical_and_expression = equality_expression, { "&&", equality_expression } ;
+equality_expression = comparison_expression,
+                      { ( "==" | "!=" ), comparison_expression } ;
+comparison_expression = additive_expression,
+                        { ( ">" | "<" | ">=" | "<=" ), additive_expression } ;
+additive_expression = multiplicative_expression,
+                      { ( "+" | "-" ), multiplicative_expression } ;
+multiplicative_expression = unary_expression,
+                            { ( "*" | "/" ), unary_expression } ;
+unary_expression = ( "!" | "-" ), unary_expression | primary_expression ;
+primary_expression = integer_literal
+                   | boolean_literal
+                   | string_literal
+                   | check_expression
+                   | result_property_access
+                   | identifier
+                   | "(", expression, ")" ;
+
+// A check is an expression, e.g. let result = check "name" { ... };
+check_expression = "check", string_literal, "{", { check_item }, "}" ;
+check_item = use_clause | source_clause | target_clause | options_block | expect_block ;
+use_clause = "use", verifier_reference, ";" ;
+source_clause = "source", string_literal, ";" ;
+target_clause = "target", string_literal, ";" ;
+options_block = "options", "{", { config_entry }, "}" ;
+expect_block = "expect", "{", { config_entry }, "}" ;
+config_entry = identifier, ":", config_value, ";" ;
+config_value = scalar_config_value | config_list ;
+config_list = "[", [ scalar_config_value,
+                 { ",", scalar_config_value } ], "]" ;
+scalar_config_value = signed_integer_literal
+                    | boolean_literal
+                    | string_literal
+                    | identifier ;
+
+// Names here are syntactic; each security module defines its registered names.
+verifier_reference = identifier, ".", identifier ;
+result_property_access = identifier, ".", result_property ;
+result_property = "id" | "status" | "findings_count" | "severity" | "evidence" | "evidence_refs" | "finding_refs" | "origin" | "analysis_id" | "reason" | "execution_status" ;
+
+// These aliases can be reused in the eight module grammar profiles.
+boolean_config_value = boolean_literal | identifier ;
+integer_config_value = signed_integer_literal | identifier ;
+string_config_value = string_literal | identifier ;
+string_list_config_value = "[", [ string_config_value,
+                           { ",", string_config_value } ], "]" ;
+
+signed_integer_literal = [ "-" ], integer_literal ;
+integer_literal = digit, { digit } ;
+boolean_literal = "true" | "false" ;
+string_literal = double_quote, { string_character | escape_sequence }, double_quote ;
+escape_sequence = backslash, ( double_quote | backslash | "n" | "r" | "t" ) ;
+double_quote = '"' ;
+backslash = '\' ;
+string_character = ? any character except double quote, backslash, CR or LF ? ;
+identifier = identifier_start, { identifier_continue } ;
+identifier_start = ascii_letter | "_" ;
+identifier_continue = identifier_start | digit ;
+ascii_letter = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i"
+             | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r"
+             | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z"
+             | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I"
+             | "J" | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R"
+             | "S" | "T" | "U" | "V" | "W" | "X" | "Y" | "Z" ;
+digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+
+// The Lexer skips whitespace, // line comments, and /*...*/ block comments.
+// Integer division truncates toward zero; checked during evaluation.
+// Identifier reservation, types, variable declaration, property types and bounds
+// are enforced by the semantic analyzer and runtime.
+// Semantic validation requires exactly one use clause and rejects duplicate clauses,
+// missing required inputs, duplicate configuration keys, and invalid verifier fields.
+// Lists are only configuration values, not general-purpose runtime arrays.
+// Each verifier's complete options and expect schema is defined in its module EBNF profile and TypeScript contract.

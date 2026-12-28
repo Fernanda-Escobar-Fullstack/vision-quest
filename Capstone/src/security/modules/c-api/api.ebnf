@@ -1,0 +1,48 @@
+// Derived current-catalogue contract profile; not a separate parser.
+// Shared syntax is defined in src/language/grammar/visionquest.ebnf.
+api_verifier_reference = "api", ".", api_verifier_name ;
+api_verifier_name = "authentication_required" | "object_access" | "sensitive_data" | "excessive_data" | "transport_encryption" ;
+
+// api.authentication_required: source=optional, target=required, authorization_required=true.
+// Required option fields: method.
+api_authentication_required_option_entry = "method", ":", string_config_value, ";" ;
+// method: {"type":"string","description":"HTTP method used by the controlled test.","required":true,"allowedValues":["GET","POST","PUT","PATCH","DELETE","HEAD","OPTIONS"]}.
+// Required expectation fields: unauthenticated_denied.
+api_authentication_required_expectation_entry = "unauthenticated_denied", ":", boolean_config_value, ";" ;
+// unauthenticated_denied: {"type":"bool","description":"Whether unauthenticated access must be denied.","required":true}.
+
+// api.object_access: source=optional, target=required, authorization_required=true.
+// Required option fields: method, test_identity, resource_owner.
+api_object_access_option_entry = "method", ":", string_config_value, ";"
+  | "test_identity", ":", string_config_value, ";"
+  | "resource_owner", ":", string_config_value, ";" ;
+// method: {"type":"string","description":"HTTP method used by the controlled test.","required":true,"allowedValues":["GET","POST","PUT","PATCH","DELETE","HEAD","OPTIONS"]}.
+// test_identity: {"type":"string","description":"Reference to a securely configured, authorized test identity.","required":true}.
+// resource_owner: {"type":"string","description":"Reference to the resource owner's test identity.","required":true}.
+// Required expectation fields: cross_user_access_denied.
+api_object_access_expectation_entry = "cross_user_access_denied", ":", boolean_config_value, ";" ;
+// cross_user_access_denied: {"type":"bool","description":"Whether cross-user access must be denied.","required":true}.
+
+// api.sensitive_data: source=optional, target=required, authorization_required=true.
+// Required option fields: sensitive_fields.
+api_sensitive_data_option_entry = "sensitive_fields", ":", string_list_config_value, ";" ;
+// sensitive_fields: {"type":"string_list","description":"Response field names treated as sensitive.","required":true,"minItems":1}.
+// Required expectation fields: none.
+api_sensitive_data_expectation_entry = "sensitive_data_exposed", ":", boolean_config_value, ";" ;
+// sensitive_data_exposed: {"type":"bool","description":"Whether exposure of configured sensitive fields is acceptable.","required":false}.
+
+// api.excessive_data: source=optional, target=required, authorization_required=true.
+// Required option fields: allowed_fields.
+api_excessive_data_option_entry = "allowed_fields", ":", string_list_config_value, ";" ;
+// allowed_fields: {"type":"string_list","description":"Response fields allowed by the data-access policy.","required":true,"minItems":1}.
+// Required expectation fields: none.
+api_excessive_data_expectation_entry = "excessive_fields", ":", integer_config_value, ";" ;
+// excessive_fields: {"type":"int","description":"Maximum permitted count of fields outside the allowlist.","required":false,"min":0,"comparison":"maximum"}.
+
+// api.transport_encryption: source=optional, target=required, authorization_required=true.
+// Required option fields: none.
+// Required expectation fields: none.
+api_transport_encryption_expectation_entry = "https_required", ":", boolean_config_value, ";"
+  | "tls_min_version", ":", string_config_value, ";" ;
+// https_required: {"type":"bool","description":"Whether HTTPS is required.","required":false}.
+// tls_min_version: {"type":"string","description":"Minimum acceptable TLS version.","required":false,"allowedValues":["TLSv1.2","TLSv1.3"],"comparison":"minimum"}.

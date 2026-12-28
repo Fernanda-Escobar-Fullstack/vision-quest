@@ -1,0 +1,23 @@
+{
+  "name": "taskflow",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "test": "npm run test -w backend",
+    "start": "npm run start -w backend",
+    "security:demo": "TASKFLOW_SECURITY_DEMO=true npm run start -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "visionquest-capstone": "https://github.com/Fernanda-Escobar-Fullstack/vision-quest/releases/download/v0.1.4/visionquest-capstone-0.1.4.tgz"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

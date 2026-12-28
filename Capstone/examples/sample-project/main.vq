@@ -1,0 +1,10 @@
+import "lib/settings.vq";
+
+// Imported variables stay visible after the first import.
+let points = attempts * 3;
+if (points > threshold) {
+    print("Review required");
+} else {
+    print("No review required");
+}
+assert(points == 6);

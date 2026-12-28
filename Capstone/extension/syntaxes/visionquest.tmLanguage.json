@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Vision Quest",
+  "scopeName": "source.visionquest",
+  "patterns": [{ "include": "#comments" }, { "include": "#strings" }, { "include": "#keywords" }, { "include": "#checks" }, { "include": "#constants" }, { "include": "#numbers" }],
+  "repository": {
+    "comments": { "patterns": [{ "name": "comment.line.double-slash.visionquest", "match": "//.*$" }, { "name": "comment.block.visionquest", "begin": "/\\*", "end": "\\*/" }] },
+    "strings": { "name": "string.quoted.double.visionquest", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.visionquest", "match": "\\\\[\"\\\\nrt]" }] },
+    "keywords": { "patterns": [{ "name": "keyword.control.visionquest", "match": "\\b(?:if|else|while|import)\\b" }, { "name": "keyword.declaration.visionquest", "match": "\\b(?:let)\\b" }, { "name": "support.function.visionquest", "match": "\\b(?:print|assert|check)\\b" }, { "name": "storage.modifier.visionquest", "match": "\\b(?:use|source|target|options|expect)\\b" }] },
+    "checks": { "name": "entity.name.function.verifier.visionquest", "match": "\\b(?:secrets|authentication|api|code|dependencies|web|monitoring|production)\\.[A-Za-z_][A-Za-z0-9_]*\\b" },
+    "constants": { "name": "constant.language.visionquest", "match": "\\b(?:true|false|PASS|FAIL|WARNING|NOT_VERIFIED|NOT_APPLICABLE)\\b" },
+    "numbers": { "name": "constant.numeric.integer.visionquest", "match": "(?<![A-Za-z0-9_])-?\\b\\d+\\b" }
+  }
+}

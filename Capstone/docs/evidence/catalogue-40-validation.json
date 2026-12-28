@@ -1,0 +1,1978 @@
+{
+  "scope": "Controlled Capstone fixtures only; not TaskFlow or production certification",
+  "validationDate": "2026-12-10",
+  "packageVersionUnchanged": "0.1.1",
+  "extensionVersionUnchanged": "1.0.0",
+  "selected": {
+    "secrets": [
+      "secrets.hardcoded",
+      "secrets.environment",
+      "secrets.frontend_exposure",
+      "secrets.private_keys",
+      "secrets.config_files"
+    ],
+    "authentication": [
+      "authentication.rate_limit",
+      "authentication.brute_force",
+      "authentication.session_cookies",
+      "authentication.token_security",
+      "authentication.logout"
+    ],
+    "api": [
+      "api.authentication_required",
+      "api.object_access",
+      "api.sensitive_data",
+      "api.excessive_data",
+      "api.transport_encryption"
+    ],
+    "code": [
+      "code.sql_injection",
+      "code.xss",
+      "code.command_injection",
+      "code.cors",
+      "code.static_analysis"
+    ],
+    "dependencies": [
+      "dependencies.lockfile",
+      "dependencies.install_scripts",
+      "dependencies.integrity",
+      "dependencies.vulnerabilities",
+      "dependencies.third_party"
+    ],
+    "web": [
+      "web.https",
+      "web.security_headers",
+      "web.public_resources",
+      "web.debug_mode",
+      "web.error_disclosure"
+    ],
+    "monitoring": [
+      "monitoring.security_logs",
+      "monitoring.sensitive_logs",
+      "monitoring.exception_handling",
+      "monitoring.alerts",
+      "monitoring.health_check"
+    ],
+    "production": [
+      "production.environment",
+      "production.debug",
+      "production.timeouts",
+      "production.retries",
+      "production.external_dependencies"
+    ]
+  },
+  "retiredStandaloneIds": [
+    "secrets.scan",
+    "authentication.password_recovery",
+    "authentication.mfa",
+    "api.authorization",
+    "api.roles",
+    "api.backend_validation",
+    "api.http_methods",
+    "api.encryption_at_rest",
+    "code.input_validation",
+    "code.error_disclosure",
+    "code.file_uploads",
+    "dependencies.audit",
+    "dependencies.outdated",
+    "dependencies.unsupported",
+    "dependencies.provenance",
+    "web.tls",
+    "web.certificates",
+    "web.insecure_transport",
+    "web.source_maps",
+    "web.csrf",
+    "production.configuration",
+    "production.backup",
+    "production.restore",
+    "production.deployment_policy"
+  ],
+  "unitAndIntegrationTests": {
+    "passed": 400,
+    "failed": 0,
+    "skipped": 0
+  },
+  "controlledVerifierScenarios": {
+    "count": 40,
+    "counts": {
+      "PASS": 20,
+      "FAIL": 12,
+      "WARNING": 8,
+      "NOT_VERIFIED": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "rows": [
+      {
+        "verifierId": "api.authentication_required",
+        "module": "api",
+        "auditStatus": "PASSED",
+        "scenario": "controlled API /protected",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The api authentication required check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 401."
+          },
+          {
+            "kind": "http",
+            "note": "Observed HTTP status 401; response content withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "api.excessive_data",
+        "module": "api",
+        "auditStatus": "PASSED",
+        "scenario": "controlled API /response",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The api excessive data check confirmed that observed evidence does not satisfy the declared policy. Missing API authentication, authorization, validation, or transport controls can expose data or permit actions the caller is not allowed to perform.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 200."
+          },
+          {
+            "kind": "summary",
+            "note": "Checked 2 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "api.object_access",
+        "module": "api",
+        "auditStatus": "PASSED",
+        "scenario": "controlled API /objects/owner",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The api object access check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 2 local HTTP response(s); status codes: 403, 200."
+          },
+          {
+            "kind": "http",
+            "note": "Owner HTTP 200; non-owner HTTP 403; cookies withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "api.sensitive_data",
+        "module": "api",
+        "auditStatus": "PASSED",
+        "scenario": "controlled API /response",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The api sensitive data check confirmed that observed evidence does not satisfy the declared policy. Missing API authentication, authorization, validation, or transport controls can expose data or permit actions the caller is not allowed to perform.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 200."
+          },
+          {
+            "kind": "summary",
+            "note": "Checked 2 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "api.transport_encryption",
+        "module": "api",
+        "auditStatus": "PASSED",
+        "scenario": "controlled API /protected",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The api transport encryption check confirmed that observed evidence does not satisfy the declared policy. Missing API authentication, authorization, validation, or transport controls can expose data or permit actions the caller is not allowed to perform.",
+        "evidence": [
+          {
+            "kind": "target",
+            "note": "Configured target uses HTTP without TLS."
+          },
+          {
+            "kind": "target",
+            "note": "Configured target uses HTTP without TLS."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "authentication.brute_force",
+        "module": "authentication",
+        "auditStatus": "PASSED",
+        "scenario": "controlled local login limit",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The authentication brute force check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 3 local HTTP response(s); status codes: 401, 401, 429."
+          },
+          {
+            "kind": "http",
+            "note": "Controlled login was rate-limited by the local test service."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "authentication.logout",
+        "module": "authentication",
+        "auditStatus": "PASSED",
+        "scenario": "controlled local logout",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The authentication logout check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 3 local HTTP response(s); status codes: 200, 204, 401."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          },
+          {
+            "kind": "http",
+            "note": "Session rejected after logout: true."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "authentication.rate_limit",
+        "module": "authentication",
+        "auditStatus": "PASSED",
+        "scenario": "controlled local login limit",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The authentication rate limit check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 429."
+          },
+          {
+            "kind": "http",
+            "note": "Controlled login was rate-limited by the local test service."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "authentication.session_cookies",
+        "module": "authentication",
+        "auditStatus": "PASSED",
+        "scenario": "insecure local session cookie",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "2",
+        "explanation": "The authentication session cookies check confirmed that observed evidence does not satisfy the declared policy. Weak authentication or session controls can allow account takeover, session theft, or continued access after a user should have been signed out.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 200."
+          },
+          {
+            "kind": "summary",
+            "note": "Session cookie attributes inspected; cookie name and value withheld."
+          },
+          {
+            "kind": "summary",
+            "note": "Cookie Secure=false, HttpOnly=false, SameSite=missing."
+          },
+          {
+            "kind": "policy",
+            "note": "Declared expectation 'secure' was not met."
+          },
+          {
+            "kind": "policy",
+            "note": "Declared expectation 'http_only' was not met."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "authentication.token_security",
+        "module": "authentication",
+        "auditStatus": "PASSED",
+        "scenario": "browser token storage pattern",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The authentication token security check confirmed that observed evidence does not satisfy the declared policy. Weak authentication or session controls can allow account takeover, session theft, or continued access after a user should have been signed out.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Inspected 3 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "code.command_injection",
+        "module": "code",
+        "auditStatus": "PASSED",
+        "scenario": "controlled suspicious TypeScript patterns",
+        "status": "WARNING",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The code command injection check found suspicious indicators, but the available evidence does not confirm an exploitable vulnerability. Unsafe data flow or validation patterns can allow untrusted input to change queries, commands, pages, files, or error responses in unintended ways.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Searched 2 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:2",
+            "note": "Potential command injection at backend.ts:2; source content withheld."
+          }
+        ],
+        "limitations": [
+          "Review required; heuristic findings do not prove exploitation."
+        ]
+      },
+      {
+        "verifierId": "code.cors",
+        "module": "code",
+        "auditStatus": "PASSED",
+        "scenario": "controlled suspicious TypeScript patterns",
+        "status": "WARNING",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The code cors check found suspicious indicators, but the available evidence does not confirm an exploitable vulnerability. Unsafe data flow or validation patterns can allow untrusted input to change queries, commands, pages, files, or error responses in unintended ways.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Searched 2 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:6",
+            "note": "Potential cors at backend.ts:6; source content withheld."
+          }
+        ],
+        "limitations": [
+          "Review required; heuristic findings do not prove exploitation."
+        ]
+      },
+      {
+        "verifierId": "code.sql_injection",
+        "module": "code",
+        "auditStatus": "PASSED",
+        "scenario": "controlled suspicious TypeScript patterns",
+        "status": "WARNING",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The code sql injection check found suspicious indicators, but the available evidence does not confirm an exploitable vulnerability. Unsafe data flow or validation patterns can allow untrusted input to change queries, commands, pages, files, or error responses in unintended ways.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Searched 2 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:1",
+            "note": "Potential sql injection at backend.ts:1; source content withheld."
+          }
+        ],
+        "limitations": [
+          "Review required; heuristic findings do not prove exploitation."
+        ]
+      },
+      {
+        "verifierId": "code.static_analysis",
+        "module": "code",
+        "auditStatus": "PASSED",
+        "scenario": "controlled suspicious TypeScript patterns",
+        "status": "WARNING",
+        "reason": null,
+        "findingsCount": "12",
+        "explanation": "The code static analysis check found suspicious indicators, but the available evidence does not confirm an exploitable vulnerability. Unsafe data flow or validation patterns can allow untrusted input to change queries, commands, pages, files, or error responses in unintended ways.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Searched 2 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:1",
+            "note": "Potential sql injection at backend.ts:1; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:2",
+            "note": "Potential command injection at backend.ts:2; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:1",
+            "note": "Potential input validation at backend.ts:1; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:4",
+            "note": "Potential error disclosure at backend.ts:4; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:2",
+            "note": "Potential input validation at backend.ts:2; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:6",
+            "note": "Potential cors at backend.ts:6; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:5",
+            "note": "Potential input validation at backend.ts:5; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:8",
+            "note": "Potential input validation at backend.ts:8; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:11",
+            "note": "Potential file uploads at backend.ts:11; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:9",
+            "note": "Potential input validation at backend.ts:9; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:10",
+            "note": "Potential input validation at backend.ts:10; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "frontend.ts:3",
+            "note": "Potential xss at frontend.ts:3; source content withheld."
+          }
+        ],
+        "limitations": [
+          "Review required; heuristic findings do not prove exploitation."
+        ]
+      },
+      {
+        "verifierId": "code.xss",
+        "module": "code",
+        "auditStatus": "PASSED",
+        "scenario": "controlled suspicious TypeScript patterns",
+        "status": "WARNING",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The code xss check found suspicious indicators, but the available evidence does not confirm an exploitable vulnerability. Unsafe data flow or validation patterns can allow untrusted input to change queries, commands, pages, files, or error responses in unintended ways.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Searched 2 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "frontend.ts:3",
+            "note": "Potential xss at frontend.ts:3; source content withheld."
+          }
+        ],
+        "limitations": [
+          "Review required; heuristic findings do not prove exploitation."
+        ]
+      },
+      {
+        "verifierId": "dependencies.install_scripts",
+        "module": "dependencies",
+        "auditStatus": "PASSED",
+        "scenario": "controlled npm manifest, lockfile, and advisory data",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The dependencies install scripts check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Checked 0 item(s) in the authorized scope; raw details withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "dependencies.integrity",
+        "module": "dependencies",
+        "auditStatus": "PASSED",
+        "scenario": "controlled npm manifest, lockfile, and advisory data",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The dependencies integrity check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Checked 1 npm packages; missing integrity metadata: 0."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "dependencies.lockfile",
+        "module": "dependencies",
+        "auditStatus": "PASSED",
+        "scenario": "controlled npm manifest, lockfile, and advisory data",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The dependencies lockfile check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Lockfile present: true; manifest ranges consistent: true."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "dependencies.third_party",
+        "module": "dependencies",
+        "auditStatus": "PASSED",
+        "scenario": "controlled npm manifest, lockfile, and advisory data",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The dependencies third party check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Found 1 item(s) in the authorized scope; raw details withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "dependencies.vulnerabilities",
+        "module": "dependencies",
+        "auditStatus": "PASSED",
+        "scenario": "controlled npm manifest, lockfile, and advisory data",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The dependencies vulnerabilities check confirmed that observed evidence does not satisfy the declared policy. Uncontrolled or vulnerable dependencies can introduce known flaws, unreviewed installation behavior, or artifacts whose origin and integrity cannot be established.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 14 authorized project file(s), up to 2004 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "monitoring.alerts",
+        "module": "monitoring",
+        "auditStatus": "PASSED",
+        "scenario": "local alert configuration",
+        "status": "WARNING",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The monitoring alerts check found suspicious indicators, but the available evidence does not confirm an exploitable vulnerability. Insufficient logs, alerts, exception handling, or health signals can expose sensitive data or delay detection and investigation of an attack or outage.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 1 authorized project file(s), up to 44 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          }
+        ],
+        "limitations": [
+          "Review required; heuristic findings do not prove exploitation."
+        ]
+      },
+      {
+        "verifierId": "monitoring.exception_handling",
+        "module": "monitoring",
+        "auditStatus": "PASSED",
+        "scenario": "controlled application logs",
+        "status": "WARNING",
+        "reason": null,
+        "findingsCount": "2",
+        "explanation": "The monitoring exception handling check found suspicious indicators, but the available evidence does not confirm an exploitable vulnerability. Insufficient logs, alerts, exception handling, or health signals can expose sensitive data or delay detection and investigation of an attack or outage.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Reviewed 5 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "backend.ts:4",
+            "note": "Potential exposed at backend.ts:4; source content withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "errors.log:1",
+            "note": "Potential exposed at errors.log:1; source content withheld."
+          }
+        ],
+        "limitations": [
+          "Review required; heuristic findings do not prove exploitation."
+        ]
+      },
+      {
+        "verifierId": "monitoring.health_check",
+        "module": "monitoring",
+        "auditStatus": "PASSED",
+        "scenario": "local health endpoint",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The monitoring health check check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 200."
+          },
+          {
+            "kind": "http",
+            "note": "Observed HTTP status 200; response content withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "monitoring.security_logs",
+        "module": "monitoring",
+        "auditStatus": "PASSED",
+        "scenario": "controlled application logs",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The monitoring security logs check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Found 1 item(s) in the authorized scope; raw details withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "monitoring.sensitive_logs",
+        "module": "monitoring",
+        "auditStatus": "PASSED",
+        "scenario": "controlled application logs",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The monitoring sensitive logs check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Inspected 2 item(s) in the authorized scope; raw details withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "production.debug",
+        "module": "production",
+        "auditStatus": "PASSED",
+        "scenario": "controlled production configuration",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The production debug check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Production setting: true; debug enabled: false."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "production.environment",
+        "module": "production",
+        "auditStatus": "PASSED",
+        "scenario": "controlled production configuration",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The production environment check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Production setting: true; debug enabled: false."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "production.external_dependencies",
+        "module": "production",
+        "auditStatus": "PASSED",
+        "scenario": "controlled production configuration",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The production external dependencies check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "External service settings reviewed: 1; unsafe declarations: 0."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "production.retries",
+        "module": "production",
+        "auditStatus": "PASSED",
+        "scenario": "controlled production configuration",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The production retries check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Retry limit is bounded: true."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "production.timeouts",
+        "module": "production",
+        "auditStatus": "PASSED",
+        "scenario": "controlled production configuration",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The production timeouts check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Positive bounded timeout configured: true."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "secrets.config_files",
+        "module": "secrets",
+        "auditStatus": "PASSED",
+        "scenario": "controlled project files",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The secrets config files check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Scanned 7 item(s) in the authorized scope; raw details withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "secrets.environment",
+        "module": "secrets",
+        "auditStatus": "PASSED",
+        "scenario": "controlled project files",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The secrets environment check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Scanned 1 item(s) in the authorized scope; raw details withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "secrets.frontend_exposure",
+        "module": "secrets",
+        "auditStatus": "PASSED",
+        "scenario": "controlled project files",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The secrets frontend exposure check confirmed that observed evidence does not satisfy the declared policy. Exposed credentials, environment values, or private keys can let an unauthorized party access data or services as the application.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Scanned 1 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "frontend/dist/app.js:1",
+            "note": "Potential credential at frontend/dist/app.js:1; source content withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "secrets.hardcoded",
+        "module": "secrets",
+        "auditStatus": "PASSED",
+        "scenario": "controlled project files",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The secrets hardcoded check confirmed that observed evidence does not satisfy the declared policy. Exposed credentials, environment values, or private keys can let an unauthorized party access data or services as the application.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Scanned 11 item(s) in the authorized scope; raw details withheld."
+          },
+          {
+            "kind": "source-location",
+            "location": "frontend/dist/app.js:1",
+            "note": "Potential credential at frontend/dist/app.js:1; source content withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "secrets.private_keys",
+        "module": "secrets",
+        "auditStatus": "PASSED",
+        "scenario": "controlled project files",
+        "status": "PASS",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The secrets private keys check completed with sufficient evidence and found no violation of the declared policy in the inspected scope.",
+        "evidence": [
+          {
+            "kind": "file-scan",
+            "note": "Read 13 authorized project file(s), up to 1863 bytes."
+          },
+          {
+            "kind": "summary",
+            "note": "Scanned 12 item(s) in the authorized scope; raw details withheld."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "web.debug_mode",
+        "module": "web",
+        "auditStatus": "PASSED",
+        "scenario": "controlled local web service",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The web debug mode check confirmed that observed evidence does not satisfy the declared policy. Missing browser and transport protections can expose traffic, application internals, or user actions to interception, injection, or unintended public access.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 500."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          },
+          {
+            "kind": "policy",
+            "note": "Declared expectation 'debug_enabled' was not met."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "web.error_disclosure",
+        "module": "web",
+        "auditStatus": "PASSED",
+        "scenario": "controlled local web service",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The web error disclosure check confirmed that observed evidence does not satisfy the declared policy. Missing browser and transport protections can expose traffic, application internals, or user actions to interception, injection, or unintended public access.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 500."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "web.https",
+        "module": "web",
+        "auditStatus": "PASSED",
+        "scenario": "controlled local web service",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The web https check confirmed that observed evidence does not satisfy the declared policy. Missing browser and transport protections can expose traffic, application internals, or user actions to interception, injection, or unintended public access.",
+        "evidence": [
+          {
+            "kind": "target",
+            "note": "Configured target uses HTTP without TLS."
+          },
+          {
+            "kind": "target",
+            "note": "Configured target uses HTTP without TLS."
+          },
+          {
+            "kind": "policy",
+            "note": "Declared expectation 'https_required' was not met."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "web.public_resources",
+        "module": "web",
+        "auditStatus": "PASSED",
+        "scenario": "controlled local web service",
+        "status": "FAIL",
+        "reason": null,
+        "findingsCount": "1",
+        "explanation": "The web public resources check confirmed that observed evidence does not satisfy the declared policy. Missing browser and transport protections can expose traffic, application internals, or user actions to interception, injection, or unintended public access.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 200."
+          },
+          {
+            "kind": "http",
+            "note": "Probed 1 authorized paths; public resources: 1."
+          }
+        ],
+        "limitations": [
+          "Only the inspected scope and supported controls were evaluated."
+        ]
+      },
+      {
+        "verifierId": "web.security_headers",
+        "module": "web",
+        "auditStatus": "PASSED",
+        "scenario": "controlled local web service",
+        "status": "WARNING",
+        "reason": null,
+        "findingsCount": "0",
+        "explanation": "The web security headers check found suspicious indicators, but the available evidence does not confirm an exploitable vulnerability. Missing browser and transport protections can expose traffic, application internals, or user actions to interception, injection, or unintended public access.",
+        "evidence": [
+          {
+            "kind": "http",
+            "note": "Observed 1 local HTTP response(s); status codes: 200."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          },
+          {
+            "kind": "summary",
+            "note": "Raw evidence withheld; see check status and verified activity summary."
+          }
+        ],
+        "limitations": [
+          "Review required; heuristic findings do not prove exploitation."
+        ]
+      }
+    ]
+  },
+  "integratedDemonstration": {
+    "executions": 24,
+    "astChanges": 3,
+    "passes": [
+      {
+        "id": "redundant-boolean-grouping",
+        "changes": 0
+      },
+      {
+        "id": "constant-propagation",
+        "changes": 2
+      },
+      {
+        "id": "constant-folding",
+        "changes": 1
+      },
+      {
+        "id": "arithmetic-simplification",
+        "changes": 0
+      },
+      {
+        "id": "constant-condition",
+        "changes": 0
+      },
+      {
+        "id": "boolean-simplification",
+        "changes": 0
+      },
+      {
+        "id": "unreachable-branch",
+        "changes": 0
+      }
+    ],
+    "rows": [
+      {
+        "scenario": "safe",
+        "optimized": false,
+        "target": "interpreter",
+        "exitCode": 0,
+        "output": [
+          "0",
+          "0",
+          "2",
+          "APPROVE"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "safe",
+        "optimized": false,
+        "target": "c",
+        "exitCode": 0,
+        "output": [
+          "0",
+          "0",
+          "2",
+          "APPROVE"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "safe",
+        "optimized": false,
+        "target": "x86",
+        "exitCode": 0,
+        "output": [
+          "0",
+          "0",
+          "2",
+          "APPROVE"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "safe",
+        "optimized": false,
+        "target": "wasm",
+        "exitCode": 0,
+        "output": [
+          "0",
+          "0",
+          "2",
+          "APPROVE"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "safe",
+        "optimized": true,
+        "target": "interpreter",
+        "exitCode": 0,
+        "output": [
+          "0",
+          "0",
+          "2",
+          "APPROVE"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "safe",
+        "optimized": true,
+        "target": "c",
+        "exitCode": 0,
+        "output": [
+          "0",
+          "0",
+          "2",
+          "APPROVE"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "safe",
+        "optimized": true,
+        "target": "x86",
+        "exitCode": 0,
+        "output": [
+          "0",
+          "0",
+          "2",
+          "APPROVE"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "safe",
+        "optimized": true,
+        "target": "wasm",
+        "exitCode": 0,
+        "output": [
+          "0",
+          "0",
+          "2",
+          "APPROVE"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": false,
+        "target": "interpreter",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "1",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "FAIL",
+            "count": "1"
+          }
+        ]
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": false,
+        "target": "c",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "1",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "FAIL",
+            "count": "1"
+          }
+        ]
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": false,
+        "target": "x86",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "1",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "FAIL",
+            "count": "1"
+          }
+        ]
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": false,
+        "target": "wasm",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "1",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "FAIL",
+            "count": "1"
+          }
+        ]
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": true,
+        "target": "interpreter",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "1",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "FAIL",
+            "count": "1"
+          }
+        ]
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": true,
+        "target": "c",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "1",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "FAIL",
+            "count": "1"
+          }
+        ]
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": true,
+        "target": "x86",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "1",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "FAIL",
+            "count": "1"
+          }
+        ]
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": true,
+        "target": "wasm",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "1",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "FAIL",
+            "count": "1"
+          }
+        ]
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": false,
+        "target": "interpreter",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "0",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "NOT_VERIFIED",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": false,
+        "target": "c",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "0",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "NOT_VERIFIED",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": false,
+        "target": "x86",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "0",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "NOT_VERIFIED",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": false,
+        "target": "wasm",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "0",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "NOT_VERIFIED",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": true,
+        "target": "interpreter",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "0",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "NOT_VERIFIED",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": true,
+        "target": "c",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "0",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "NOT_VERIFIED",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": true,
+        "target": "x86",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "0",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "NOT_VERIFIED",
+            "count": "0"
+          }
+        ]
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": true,
+        "target": "wasm",
+        "exitCode": 1,
+        "output": [
+          "0",
+          "0",
+          "1",
+          "REVIEW"
+        ],
+        "checks": [
+          {
+            "id": "secrets.hardcoded",
+            "status": "PASS",
+            "count": "0"
+          },
+          {
+            "id": "secrets.hardcoded",
+            "status": "NOT_VERIFIED",
+            "count": "0"
+          }
+        ]
+      }
+    ]
+  },
+  "externalArchiveValidation": {
+    "packageVersionUnchanged": "0.1.1",
+    "catalogue": 40,
+    "modules": 8,
+    "guideSections": 19,
+    "validatedTemplates": 40,
+    "executions": 24,
+    "results": [
+      {
+        "scenario": "safe",
+        "optimized": false,
+        "target": "interpreter",
+        "exitCode": 0
+      },
+      {
+        "scenario": "safe",
+        "optimized": false,
+        "target": "c",
+        "exitCode": 0
+      },
+      {
+        "scenario": "safe",
+        "optimized": false,
+        "target": "x86",
+        "exitCode": 0
+      },
+      {
+        "scenario": "safe",
+        "optimized": false,
+        "target": "wasm",
+        "exitCode": 0
+      },
+      {
+        "scenario": "safe",
+        "optimized": true,
+        "target": "interpreter",
+        "exitCode": 0
+      },
+      {
+        "scenario": "safe",
+        "optimized": true,
+        "target": "c",
+        "exitCode": 0
+      },
+      {
+        "scenario": "safe",
+        "optimized": true,
+        "target": "x86",
+        "exitCode": 0
+      },
+      {
+        "scenario": "safe",
+        "optimized": true,
+        "target": "wasm",
+        "exitCode": 0
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": false,
+        "target": "interpreter",
+        "exitCode": 1
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": false,
+        "target": "c",
+        "exitCode": 1
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": false,
+        "target": "x86",
+        "exitCode": 1
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": false,
+        "target": "wasm",
+        "exitCode": 1
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": true,
+        "target": "interpreter",
+        "exitCode": 1
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": true,
+        "target": "c",
+        "exitCode": 1
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": true,
+        "target": "x86",
+        "exitCode": 1
+      },
+      {
+        "scenario": "unsafe",
+        "optimized": true,
+        "target": "wasm",
+        "exitCode": 1
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": false,
+        "target": "interpreter",
+        "exitCode": 1
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": false,
+        "target": "c",
+        "exitCode": 1
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": false,
+        "target": "x86",
+        "exitCode": 1
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": false,
+        "target": "wasm",
+        "exitCode": 1
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": true,
+        "target": "interpreter",
+        "exitCode": 1
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": true,
+        "target": "c",
+        "exitCode": 1
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": true,
+        "target": "x86",
+        "exitCode": 1
+      },
+      {
+        "scenario": "inconclusive",
+        "optimized": true,
+        "target": "wasm",
+        "exitCode": 1
+      }
+    ]
+  },
+  "browserGuide": {
+    "verifierEntries": 40,
+    "perModule": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "sections": 19,
+    "locales": [
+      "en",
+      "es"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "responsiveViewport": [
+      390,
+      844
+    ],
+    "retiredAuthenticationMfaMatches": 0,
+    "copiedIntegratedProgram": true
+  },
+  "coreLanguageFilesChanged": false,
+  "previewArchive": {
+    "path": "release/catalogue-40-preview/visionquest-capstone-0.1.1.tgz",
+    "bytes": 960851,
+    "sha256": "b3edfd6781fd5984e7ecd317a9589bcacf8e1a9dcd3597369b371c453eb1b83b",
+    "published": false
+  },
+  "vsixResources": {
+    "contracts": 40,
+    "integratedDemoIncluded": true,
+    "explicitLanguageUriAttribute": true,
+    "pngIncluded": true
+  }
+}

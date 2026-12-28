@@ -1,0 +1,7 @@
+let a = 3;
+let b = 5;
+let c = a + b;
+while (c > 0) {
+    c = c - 1;
+}
+print(c);

@@ -1,0 +1,2 @@
+// An unsupported verifier option must be rejected by semantic validation.
+let outcome = check "sample-dependencies" { use dependencies.install_scripts; source "source/safe.ts"; expect { risky_install_scripts: 0; } options { unknown_configuration_field: true; }  };

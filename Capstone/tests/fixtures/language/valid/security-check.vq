@@ -1,0 +1,18 @@
+let expectedStatus = "PASS";
+let result = check "backend-code" {
+    use code.static_analysis;
+    source "./backend/src";
+    options {
+        languages: ["typescript", "javascript"];
+        sql_injection: true;
+    }
+    expect {
+        critical_findings: 0;
+    }
+};
+
+if (result.status == expectedStatus) {
+    print("Security policy satisfied");
+} else {
+    print("Security review required");
+}

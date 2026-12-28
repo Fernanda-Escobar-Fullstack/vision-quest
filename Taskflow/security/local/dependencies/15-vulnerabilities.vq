@@ -1,0 +1,16 @@
+// Uses the dated synthetic local advisory snapshot; not an online npm audit.
+let result = check "Backend offline advisory snapshot" {
+  use dependencies.vulnerabilities;
+  source "backend";
+  options { advisory_source: "backend/security-advisories.json"; }
+  expect { critical_vulnerabilities: 0; high_vulnerabilities: 0; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

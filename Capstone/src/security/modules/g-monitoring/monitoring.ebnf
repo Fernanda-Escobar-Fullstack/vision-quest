@@ -1,0 +1,50 @@
+// Derived current-catalogue contract profile; not a separate parser.
+// Shared syntax is defined in src/language/grammar/visionquest.ebnf.
+monitoring_verifier_reference = "monitoring", ".", monitoring_verifier_name ;
+monitoring_verifier_name = "security_logs" | "sensitive_logs" | "exception_handling" | "alerts" | "health_check" ;
+
+// monitoring.security_logs: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+monitoring_security_logs_option_entry = "log_paths", ":", string_list_config_value, ";" ;
+// log_paths: {"type":"string_list","description":"Log paths included in the review.","required":false,"minItems":1}.
+// Required expectation fields: none.
+monitoring_security_logs_expectation_entry = "security_events_logged", ":", boolean_config_value, ";" ;
+// security_events_logged: {"type":"bool","description":"Whether required security events must be logged.","required":false}.
+
+// monitoring.sensitive_logs: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+monitoring_sensitive_logs_option_entry = "detect_tokens", ":", boolean_config_value, ";"
+  | "detect_passwords", ":", boolean_config_value, ";"
+  | "detect_personal_data", ":", boolean_config_value, ";" ;
+// detect_tokens: {"type":"bool","description":"Detect token-like values.","required":false}.
+// detect_passwords: {"type":"bool","description":"Detect password-like values.","required":false}.
+// detect_personal_data: {"type":"bool","description":"Detect configured personal-data patterns.","required":false}.
+// Required expectation fields: none.
+monitoring_sensitive_logs_expectation_entry = "sensitive_data_exposed", ":", boolean_config_value, ";" ;
+// sensitive_data_exposed: {"type":"bool","description":"Whether sensitive data exposure in logs is acceptable.","required":false}.
+
+// monitoring.exception_handling: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+monitoring_exception_handling_option_entry = "languages", ":", string_list_config_value, ";" ;
+// languages: {"type":"string_list","description":"Source languages included in the review.","required":false,"minItems":1}.
+// Required expectation fields: none.
+monitoring_exception_handling_expectation_entry = "sensitive_errors_exposed", ":", boolean_config_value, ";" ;
+// sensitive_errors_exposed: {"type":"bool","description":"Whether sensitive exception details may be exposed.","required":false}.
+
+// monitoring.alerts: source=optional, target=optional, authorization_required=false.
+// Required option fields: evidence_ref.
+monitoring_alerts_option_entry = "evidence_ref", ":", string_config_value, ";" ;
+// evidence_ref: {"type":"string","description":"Reference to registered alerting configuration or evidence.","required":true}.
+// Required expectation fields: security_alerts_configured.
+monitoring_alerts_expectation_entry = "security_alerts_configured", ":", boolean_config_value, ";" ;
+// security_alerts_configured: {"type":"bool","description":"Whether required security alerts must be configured.","required":true}.
+
+// monitoring.health_check: source=optional, target=required, authorization_required=true.
+// Required option fields: timeout_ms.
+monitoring_health_check_option_entry = "method", ":", string_config_value, ";"
+  | "timeout_ms", ":", integer_config_value, ";" ;
+// method: {"type":"string","description":"HTTP method used for the health check.","required":false,"allowedValues":["GET","HEAD"]}.
+// timeout_ms: {"type":"int","description":"Maximum request duration in milliseconds.","required":true,"min":1,"max":30000,"comparison":"maximum"}.
+// Required expectation fields: status_code.
+monitoring_health_check_expectation_entry = "status_code", ":", integer_config_value, ";" ;
+// status_code: {"type":"int","description":"Expected HTTP response status code.","required":true,"min":100,"max":599}.

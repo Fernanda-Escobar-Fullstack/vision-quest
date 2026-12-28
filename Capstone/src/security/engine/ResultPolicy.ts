@@ -1,0 +1,122 @@
+/**
+ * Normalizes raw verifier results into report-ready security results, enforcing
+ * evidence requirements, sanitizing notes, and attaching explanations.
+ */
+import type { SecurityCheckRequest } from "../../language/interpreter/Interpreter.ts";
+import type { SecurityCheckResult, SecurityEvidenceSummary, SecurityFinding, SecurityStatus } from "../../language/runtime/RuntimeEnvironment.ts";
+import { safeEvidenceNote } from "./EvidenceNotes.ts";
+import { explainGeneratedFinding, explainSecurityCheck } from "./FindingExplanations.ts";
+
+// A message is not proof. Real evidence must come from the scoped runtime context.
+function hasActualObservation(items: readonly SecurityEvidenceSummary[]): boolean {
+  return items.some((item) => ["file-scan", "http", "tls"].includes(item.kind));
+}
+
+// Compare count claims with measurements issued by the restricted context.
+function consistentWithMeasurements(evidence: readonly string[], proof: readonly SecurityEvidenceSummary[]): boolean {
+  const fileNote = proof.find((item) => item.kind === "file-scan")?.note;
+  const fileCount = fileNote?.match(/^Read (\d+) authorized project file/);
+  const httpNotes = proof.filter((item) => item.kind === "http").map((item) => item.note).join(" ");
+  const tlsNotes = proof.filter((item) => item.kind === "tls").map((item) => item.note).join(" ");
+  for (const entry of evidence) {
+    const counted = entry.match(/^(?:Scanned|Searched|Reviewed|Inspected) (\d+) (?:authorized project|supported source|supported frontend source|log|supported) files?\b/i);
+    if (counted && (!fileCount || Number(counted[1]) > Number(fileCount[1]))) return false;
+    const http = entry.match(/\b(?:returned|response|status) HTTP (\d{3})\b/i);
+    if (http && !new RegExp(`\\b${http[1]}\\b`).test(httpNotes)) return false;
+    if (entry.includes("HTTP 429/423") && !/\b(?:429|423)\b/.test(httpNotes)) return false;
+    const tls = entry.match(/^TLS protocol (TLSv1(?:\.\d)?)/i);
+    if (tls && !tlsNotes.includes(tls[1]!)) return false;
+  }
+  return true;
+}
+
+function checkName(name: string): string {
+  return /^[a-zA-Z0-9][a-zA-Z0-9 _.-]{0,79}$/.test(name) ? name : "unnamed-check";
+}
+
+/**
+ * Normalizes a verifier result under the evidence policy: PASS requires measured
+ * activity and concrete observations, FAIL and WARNING require authorized
+ * evidence, and unsupported statuses fall back to `NOT_VERIFIED`.
+ *
+ * @param request The originating security check request.
+ * @param result The raw verifier result.
+ * @param decidedStatus Status previously decided by policy evaluation.
+ * @param decidedReason Optional reason code for inconclusive statuses.
+ * @param verifiedEvidence Evidence attested by the verification context.
+ * @returns A frozen, report-ready security result.
+ */
+export function normalizeSecurityResult(
+  request: SecurityCheckRequest,
+  result: SecurityCheckResult,
+  decidedStatus: SecurityStatus = result.status,
+  decidedReason?: string,
+  verifiedEvidence: readonly SecurityEvidenceSummary[] = [],
+): SecurityCheckResult {
+  const evidence = Object.freeze([...result.evidence]);
+  // Only known structured observations count as check-specific evidence.
+  const concreteEvidence = evidence.some((item) => !safeEvidenceNote(item).note.startsWith("Raw evidence withheld"));
+  let status = decidedStatus;
+  let reason = decidedReason ?? result.reason;
+  const limitations: string[] = [];
+  const measured = hasActualObservation(verifiedEvidence) ||
+    (status === "FAIL" && verifiedEvidence.some((item) => item.kind === "target"));
+  const observations = result.observations ?? {};
+  const observed = Object.keys(observations).length > 0;
+
+  // PASS needs a measured activity, concrete observations, and no unresolved findings.
+  if (status === "PASS" && (!measured || !observed || !concreteEvidence || !consistentWithMeasurements(evidence, verifiedEvidence) || result.findings_count !== 0n || !evidence.length)) {
+    status = "NOT_VERIFIED";
+    reason = "INSUFFICIENT_EVIDENCE";
+  }
+  // FAIL/WARNING also need evidence from an authorized scan or tested resource.
+  if (["FAIL", "WARNING"].includes(status) && (!measured || !evidence.length ||
+    (status === "FAIL" && !observed && result.findings_count === 0n))) {
+    status = "NOT_VERIFIED";
+    reason = "INSUFFICIENT_EVIDENCE";
+  }
+  if (status === "NOT_APPLICABLE" && (!measured || !reason || !/^[A-Z][A-Z0-9_]{2,79}$/.test(reason))) {
+    status = "NOT_VERIFIED";
+    reason = "INSUFFICIENT_EVIDENCE";
+  }
+  if (status === "NOT_VERIFIED") {
+    reason = reason || "INSUFFICIENT_EVIDENCE";
+    limitations.push(`Verification incomplete: ${reason}`);
+  } else if (status === "WARNING") {
+    limitations.push("Review required; heuristic findings do not prove exploitation.");
+  } else if (status === "NOT_APPLICABLE") {
+    limitations.push(`Control not applicable: ${reason}`);
+  } else {
+    limitations.push("Only the inspected scope and supported controls were evaluated.");
+  }
+
+  // Context evidence is generated by the engine; source text is strictly summarized.
+  const evidenceSummary = Object.freeze([
+    ...verifiedEvidence,
+    ...evidence.map(safeEvidenceNote),
+  ].map((entry) => Object.freeze({ ...entry })));
+  const evidenceRefs = Object.freeze(evidenceSummary.map((_entry, index) => `evidence:${index + 1}`));
+  const findings: readonly SecurityFinding[] = result.findings?.length ? result.findings :
+    result.findings_count > 0n ? [{
+      id: "finding-1", severity: result.severity ?? "UNKNOWN",
+      explanation: explainGeneratedFinding(request.verifierId, status, result.findings_count),
+      evidenceRefs,
+    }] : [];
+  // Link each static finding to its own sanitized source location.
+  const locations = evidenceSummary.flatMap((item, index) => item.kind === "source-location" ? [`evidence:${index + 1}`] : []);
+  const linkedFindings = Object.freeze(findings.map((finding, index) => Object.freeze({
+    ...finding,
+    evidenceRefs: Object.freeze(finding.evidenceRefs.length ? [...finding.evidenceRefs] :
+      locations[index] ? [locations[index]!] : evidenceRefs.slice(0, 2)),
+  })));
+  const explanation = explainSecurityCheck(request.verifierId, status, reason);
+
+  return Object.freeze({
+    id: result.id, checkId: checkName(request.name), verifierId: request.verifierId,
+    executionStatus: status === "NOT_VERIFIED" ? "INCOMPLETE" : status === "NOT_APPLICABLE" ? "SKIPPED" : "COMPLETED",
+    status, findings_count: result.findings_count, severity: result.severity,
+    evidence, evidenceRefs, evidenceSummary, findings: linkedFindings,
+    explanation, limitations: Object.freeze(limitations),
+    ...(status === "NOT_VERIFIED" || status === "NOT_APPLICABLE" ? { reason } : {}),
+  });
+}

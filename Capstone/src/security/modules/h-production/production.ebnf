@@ -1,0 +1,36 @@
+// Derived current-catalogue contract profile; not a separate parser.
+// Shared syntax is defined in src/language/grammar/visionquest.ebnf.
+production_verifier_reference = "production", ".", production_verifier_name ;
+production_verifier_name = "environment" | "debug" | "timeouts" | "retries" | "external_dependencies" ;
+
+// production.environment: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+// Required expectation fields: production_environment.
+production_environment_expectation_entry = "production_environment", ":", boolean_config_value, ";"
+  | "debug_enabled", ":", boolean_config_value, ";" ;
+// production_environment: {"type":"bool","description":"Whether production environment configuration is required.","required":true}.
+// debug_enabled: {"type":"bool","description":"Whether debug mode may be enabled.","required":false}.
+
+// production.debug: source=optional, target=optional, authorization_required=true.
+// Required option fields: none.
+// Required expectation fields: debug_enabled.
+production_debug_expectation_entry = "debug_enabled", ":", boolean_config_value, ";" ;
+// debug_enabled: {"type":"bool","description":"Whether debug mode may be enabled.","required":true}.
+
+// production.timeouts: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+// Required expectation fields: timeouts_configured.
+production_timeouts_expectation_entry = "timeouts_configured", ":", boolean_config_value, ";" ;
+// timeouts_configured: {"type":"bool","description":"Whether bounded timeouts must be configured.","required":true}.
+
+// production.retries: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+// Required expectation fields: retries_bounded.
+production_retries_expectation_entry = "retries_bounded", ":", boolean_config_value, ";" ;
+// retries_bounded: {"type":"bool","description":"Whether retry behavior must be bounded.","required":true}.
+
+// production.external_dependencies: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+// Required expectation fields: external_dependencies_configured.
+production_external_dependencies_expectation_entry = "external_dependencies_configured", ":", boolean_config_value, ";" ;
+// external_dependencies_configured: {"type":"bool","description":"Whether external dependencies must be explicitly configured.","required":true}.

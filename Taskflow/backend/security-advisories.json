@@ -1,0 +1,11 @@
+{
+  "updatedAt": "2026-12-07T12:00:00.000Z",
+  "advisories": [
+    {
+      "package": "lodash",
+      "version": "4.17.15",
+      "severity": "HIGH",
+      "id": "TASKFLOW-DEMO-LODASH-4.17.15"
+    }
+  ]
+}

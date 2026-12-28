@@ -1,0 +1,41 @@
+let scopeCount = 2;
+let checksPerScope = 1;
+let expectedChecks = scopeCount * checksPerScope;
+let reviewed = 0;
+let accepted = 0;
+let totalFindings = 0;
+let maximumFindings = 0;
+
+while (reviewed < expectedChecks) {
+  if (reviewed == 0) {
+    let scan = check "frontend credential gate" {
+      use secrets.hardcoded;
+      source "frontend/src";
+      options { detect_credentials: true; }
+      expect { exposed_secrets: maximumFindings; }
+    };
+    totalFindings = totalFindings + scan.findings_count;
+    if (scan.status == "PASS") { accepted = accepted + 1; }
+  } else {
+    let scan = check "backend credential gate" {
+      use secrets.hardcoded;
+      source "backend/src";
+      options { detect_credentials: true; }
+      expect { exposed_secrets: maximumFindings; }
+    };
+    totalFindings = totalFindings + scan.findings_count;
+    if (scan.status == "PASS") { accepted = accepted + 1; }
+  }
+  reviewed = reviewed + 1;
+}
+
+let remaining = expectedChecks - reviewed;
+print(remaining);
+print(totalFindings);
+print(accepted);
+if (accepted == expectedChecks && totalFindings <= maximumFindings) {
+  print("APPROVE");
+} else {
+  print("REVIEW");
+}
+assert(accepted == expectedChecks && totalFindings <= maximumFindings);

@@ -1,0 +1,16 @@
+// HTTP requires running backend and --authorize --allow-http --allow-origin.
+let result = check "Anonymous session endpoint" {
+  use api.authentication_required;
+  target "http://127.0.0.1:3001/api/me";
+  options { method: "GET"; }
+  expect { unauthenticated_denied: true; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

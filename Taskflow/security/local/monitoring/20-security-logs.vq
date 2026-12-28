@@ -1,0 +1,16 @@
+// Supplied demo log sample; not a guarantee every security event is logged.
+let result = check "Authentication failure event logs" {
+  use monitoring.security_logs;
+  source "backend/logs";
+  options { log_paths: ["backend/logs/application.log"]; }
+  expect { security_events_logged: true; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

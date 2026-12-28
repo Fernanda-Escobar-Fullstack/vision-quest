@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { parseSource } from '../src/language/parser/index.ts';
+import { SemanticAnalyzer } from '../src/language/semantic/index.ts';
+import { Optimizer } from '../src/language/optimizer/index.ts';
+import { Interpreter } from '../src/language/interpreter/Interpreter.ts';
+import { OptimizationEquivalenceHarness } from '../src/language/pipeline/index.ts';
+import { createDefaultVerifierRegistry } from '../src/security/registry/index.ts';
+
+const originalPath = new URL('../examples/constant-optimization.vq', import.meta.url);
+const simplifiedPath = new URL('../examples/constant-optimization-optimized.vq', import.meta.url);
+const analyzer = new SemanticAnalyzer(createDefaultVerifierRegistry());
+const originalSource = await readFile(originalPath, 'utf8');
+const simplifiedSource = await readFile(simplifiedPath, 'utf8');
+const original = parseSource(originalSource, 'constant-optimization.vq');
+const inspection = new Optimizer(analyzer).inspect(original);
+const comparison = await new OptimizationEquivalenceHarness(analyzer).compare(original, 'constant-optimization.vq');
+const simplified = await new Interpreter(analyzer).run(parseSource(simplifiedSource));
+assert.equal(comparison.outcome, 'MATCH', JSON.stringify(comparison));
+assert.deepEqual(simplified.output, comparison.original.interpreted.output);
+console.log('Original source:\n' + originalSource);
+console.log('Simplified source (illustrative):\n' + simplifiedSource);
+for (const pass of inspection.passes) console.log(`${pass.id}: ${pass.changes.length} change(s)`);
+console.log('Original interpreter output: ' + comparison.original.interpreted.output.join(', '));
+console.log('Optimized interpreter output: ' + comparison.optimized.interpreted.output.join(', '));
+console.log('Original C output: ' + comparison.original.generated.output.join(', '));
+console.log('Optimized C output: ' + comparison.optimized.generated.output.join(', '));
+console.log('Equivalence: ' + comparison.outcome);

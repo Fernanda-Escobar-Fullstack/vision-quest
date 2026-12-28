@@ -1,0 +1,16 @@
+let a = check "secrets" { use secrets.hardcoded; source "source/safe.ts"; };
+print(a.status);
+let b = check "authentication" { use authentication.session_cookies; target "http://127.0.0.1:3333/cookie-secure"; options { session_cookie: "sid"; } };
+print(b.status);
+let c = check "api" { use api.authentication_required; target "http://127.0.0.1:3333/protected"; options { method: "GET"; } expect { unauthenticated_denied: true; } };
+print(c.status);
+let d = check "code" { use code.sql_injection; source "source/safe.ts"; options { languages: ["typescript"]; } };
+print(d.status);
+let e = check "dependencies" { use dependencies.lockfile; source "dependencies"; options { lockfile: "package-lock.json"; } expect { lockfile_required: true; } };
+print(e.status);
+let f = check "web" { use web.https; target "http://127.0.0.1:3333/"; expect { https_required: true; } };
+print(f.status);
+let g = check "monitoring" { use monitoring.sensitive_logs; source "logs"; };
+print(g.status);
+let h = check "production" { use production.environment; source "production/.env.secure"; expect { production_environment: true; } };
+print(h.status);

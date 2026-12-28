@@ -1,0 +1,2156 @@
+[
+  {
+    "id": "secrets.scan",
+    "module": "secrets",
+    "name": "scan",
+    "description": "Coordinates the supported local secrets checks.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "detect_credentials": {
+        "type": "bool",
+        "description": "Scan for credential-like values.",
+        "required": false
+      },
+      "detect_private_keys": {
+        "type": "bool",
+        "description": "Scan for private-key material.",
+        "required": false
+      },
+      "inspect_env_files": {
+        "type": "bool",
+        "description": "Inspect environment files and exposure controls.",
+        "required": false
+      },
+      "inspect_frontend": {
+        "type": "bool",
+        "description": "Inspect browser-facing source and build artifacts.",
+        "required": false
+      },
+      "inspect_config_files": {
+        "type": "bool",
+        "description": "Inspect supported configuration files.",
+        "required": false
+      },
+      "inspect_gitignore": {
+        "type": "bool",
+        "description": "Review ignore rules for sensitive files.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "exposed_secrets": {
+        "type": "int",
+        "description": "Maximum permitted count of exposed-secret findings.",
+        "required": false,
+        "min": 0
+      },
+      "private_keys_exposed": {
+        "type": "bool",
+        "description": "Whether exposed private keys are acceptable.",
+        "required": false
+      },
+      "sensitive_env_public": {
+        "type": "bool",
+        "description": "Whether publicly exposed sensitive environment files are acceptable.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "secrets.hardcoded",
+    "module": "secrets",
+    "name": "hardcoded",
+    "description": "Finds credential-like values embedded in local source files.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "include_extensions": {
+        "type": "string_list",
+        "description": "File extensions to inspect.",
+        "required": false,
+        "minItems": 1
+      },
+      "exclude_paths": {
+        "type": "string_list",
+        "description": "Relative paths excluded from scanning.",
+        "required": false,
+        "minItems": 1
+      },
+      "detect_credentials": {
+        "type": "bool",
+        "description": "Enable credential-pattern detection.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "exposed_secrets": {
+        "type": "int",
+        "description": "Maximum permitted count of exposed-secret findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "secrets.environment",
+    "module": "secrets",
+    "name": "environment",
+    "description": "Reviews environment files and their exposure controls.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "env_files": {
+        "type": "string_list",
+        "description": "Environment-file paths to inspect.",
+        "required": false,
+        "minItems": 1
+      },
+      "inspect_env_files": {
+        "type": "bool",
+        "description": "Inspect environment files.",
+        "required": false
+      },
+      "inspect_gitignore": {
+        "type": "bool",
+        "description": "Review ignore rules for environment files.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "sensitive_env_public": {
+        "type": "bool",
+        "description": "Whether public exposure of sensitive environment files is acceptable.",
+        "required": false
+      },
+      "exposed_secrets": {
+        "type": "int",
+        "description": "Maximum permitted count of exposed-secret findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "secrets.frontend_exposure",
+    "module": "secrets",
+    "name": "frontend_exposure",
+    "description": "Finds credentials embedded in browser-facing source or build artifacts.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "build_paths": {
+        "type": "string_list",
+        "description": "Build output paths to inspect.",
+        "required": false,
+        "minItems": 1
+      },
+      "inspect_frontend": {
+        "type": "bool",
+        "description": "Inspect browser-facing assets.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "exposed_secrets": {
+        "type": "int",
+        "description": "Maximum permitted count of exposed-secret findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "secrets.private_keys",
+    "module": "secrets",
+    "name": "private_keys",
+    "description": "Detects private-key material in local project files.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "include_extensions": {
+        "type": "string_list",
+        "description": "File extensions to inspect.",
+        "required": false,
+        "minItems": 1
+      },
+      "detect_private_keys": {
+        "type": "bool",
+        "description": "Enable private-key detection.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "private_keys_exposed": {
+        "type": "bool",
+        "description": "Whether any private key exposure is acceptable.",
+        "required": false
+      },
+      "exposed_secrets": {
+        "type": "int",
+        "description": "Maximum permitted count of exposed-secret findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "secrets.config_files",
+    "module": "secrets",
+    "name": "config_files",
+    "description": "Inspects configuration files for sensitive values and unsafe exposure.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "include_paths": {
+        "type": "string_list",
+        "description": "Configuration paths to inspect.",
+        "required": false,
+        "minItems": 1
+      },
+      "inspect_config_files": {
+        "type": "bool",
+        "description": "Inspect supported configuration files.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "exposed_secrets": {
+        "type": "int",
+        "description": "Maximum permitted count of exposed-secret findings.",
+        "required": false,
+        "min": 0
+      },
+      "sensitive_env_public": {
+        "type": "bool",
+        "description": "Whether public exposure of sensitive configuration is acceptable.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "authentication.rate_limit",
+    "module": "authentication",
+    "name": "rate_limit",
+    "description": "Checks bounded login request rate limiting.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used by the controlled test.",
+        "required": true,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      },
+      "username_field": {
+        "type": "string",
+        "description": "Request field containing the test username.",
+        "required": true
+      },
+      "password_field": {
+        "type": "string",
+        "description": "Request field containing the test password.",
+        "required": true
+      },
+      "test_identity": {
+        "type": "string",
+        "description": "Reference to a securely configured, authorized test identity.",
+        "required": true
+      },
+      "max_attempts": {
+        "type": "int",
+        "description": "Maximum number of controlled authentication attempts.",
+        "required": true,
+        "min": 1,
+        "max": 100
+      },
+      "window_seconds": {
+        "type": "int",
+        "description": "Time window for the bounded test in seconds.",
+        "required": true,
+        "min": 1,
+        "max": 3600
+      }
+    },
+    "expectations": {
+      "protection_enabled": {
+        "type": "bool",
+        "description": "Whether rate limiting must be enabled.",
+        "required": true
+      },
+      "blocked_after_limit": {
+        "type": "bool",
+        "description": "Whether requests beyond the configured limit must be blocked.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "authentication.brute_force",
+    "module": "authentication",
+    "name": "brute_force",
+    "description": "Checks resistance to repeated authentication attempts using a dedicated test identity.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used by the controlled test.",
+        "required": true,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      },
+      "username_field": {
+        "type": "string",
+        "description": "Request field containing the test username.",
+        "required": true
+      },
+      "password_field": {
+        "type": "string",
+        "description": "Request field containing the test password.",
+        "required": true
+      },
+      "test_identity": {
+        "type": "string",
+        "description": "Reference to a securely configured, authorized test identity.",
+        "required": true
+      },
+      "max_attempts": {
+        "type": "int",
+        "description": "Maximum number of controlled authentication attempts.",
+        "required": true,
+        "min": 1,
+        "max": 100
+      },
+      "window_seconds": {
+        "type": "int",
+        "description": "Time window for the bounded test in seconds.",
+        "required": true,
+        "min": 1,
+        "max": 3600
+      }
+    },
+    "expectations": {
+      "protection_enabled": {
+        "type": "bool",
+        "description": "Whether brute-force protection must be enabled.",
+        "required": true
+      },
+      "blocked_after_limit": {
+        "type": "bool",
+        "description": "Whether attempts beyond the configured limit must be blocked.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "authentication.session_cookies",
+    "module": "authentication",
+    "name": "session_cookies",
+    "description": "Inspects session-cookie security attributes.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "session_cookie": {
+        "type": "string",
+        "description": "Name of the session cookie to inspect.",
+        "required": true
+      },
+      "method": {
+        "type": "string",
+        "description": "HTTP method used to reach the session endpoint.",
+        "required": false,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      }
+    },
+    "expectations": {
+      "secure": {
+        "type": "bool",
+        "description": "Whether the Secure attribute is required.",
+        "required": false
+      },
+      "http_only": {
+        "type": "bool",
+        "description": "Whether the HttpOnly attribute is required.",
+        "required": false
+      },
+      "same_site": {
+        "type": "string",
+        "description": "Required SameSite policy.",
+        "required": false,
+        "allowedValues": [
+          "Strict",
+          "Lax",
+          "None"
+        ]
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "authentication.token_security",
+    "module": "authentication",
+    "name": "token_security",
+    "description": "Reviews supported token storage and exposure patterns.",
+    "source": "optional",
+    "target": "optional",
+    "requireAnyInput": true,
+    "authorizationRequired": true,
+    "options": {
+      "token_storage_locations": {
+        "type": "string_list",
+        "description": "Known token storage locations or configuration keys.",
+        "required": false,
+        "minItems": 1
+      },
+      "inspect_frontend": {
+        "type": "bool",
+        "description": "Inspect browser-facing token storage patterns.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "tokens_exposed": {
+        "type": "bool",
+        "description": "Whether exposed tokens are acceptable.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "authentication.logout",
+    "module": "authentication",
+    "name": "logout",
+    "description": "Checks session invalidation after an authorized logout flow.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used for logout.",
+        "required": true,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ]
+      },
+      "test_identity": {
+        "type": "string",
+        "description": "Reference to a securely configured, authorized test identity.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "session_invalidated": {
+        "type": "bool",
+        "description": "Whether the session must be invalidated after logout.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "authentication.password_recovery",
+    "module": "authentication",
+    "name": "password_recovery",
+    "description": "Reviews safeguards in the password-recovery flow.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used by the recovery endpoint.",
+        "required": false,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH"
+        ]
+      },
+      "test_identity": {
+        "type": "string",
+        "description": "Reference to a securely configured, authorized test identity.",
+        "required": true
+      },
+      "recovery_path": {
+        "type": "string",
+        "description": "Path of the password-recovery endpoint.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "response_uniform": {
+        "type": "bool",
+        "description": "Whether account-existence responses must be indistinguishable.",
+        "required": false
+      },
+      "recovery_token_single_use": {
+        "type": "bool",
+        "description": "Whether recovery tokens must be single-use.",
+        "required": false
+      },
+      "rate_limited": {
+        "type": "bool",
+        "description": "Whether recovery requests must be rate-limited.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "authentication.mfa",
+    "module": "authentication",
+    "name": "mfa",
+    "description": "Checks declared MFA requirements using an authorized test identity.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "test_identity": {
+        "type": "string",
+        "description": "Reference to a securely configured, authorized test identity.",
+        "required": true
+      },
+      "method": {
+        "type": "string",
+        "description": "HTTP method used by the authentication flow.",
+        "required": false,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH"
+        ]
+      }
+    },
+    "expectations": {
+      "mfa_required": {
+        "type": "bool",
+        "description": "Whether MFA must be required by policy.",
+        "required": false
+      },
+      "bypass_prevented": {
+        "type": "bool",
+        "description": "Whether MFA bypass paths must be prevented.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.authentication_required",
+    "module": "api",
+    "name": "authentication_required",
+    "description": "Checks that a protected endpoint rejects unauthenticated requests.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used by the controlled test.",
+        "required": true,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      }
+    },
+    "expectations": {
+      "unauthenticated_denied": {
+        "type": "bool",
+        "description": "Whether unauthenticated access must be denied.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.authorization",
+    "module": "api",
+    "name": "authorization",
+    "description": "Checks endpoint authorization against an explicit test identity and resource owner.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used by the controlled test.",
+        "required": true,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      },
+      "test_identity": {
+        "type": "string",
+        "description": "Reference to a securely configured, authorized test identity.",
+        "required": true
+      },
+      "resource_owner": {
+        "type": "string",
+        "description": "Reference to the owner identity for the test resource.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "access": {
+        "type": "string",
+        "description": "Expected access decision for the configured identity.",
+        "required": true,
+        "allowedValues": [
+          "ALLOW",
+          "DENY"
+        ]
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.object_access",
+    "module": "api",
+    "name": "object_access",
+    "description": "Checks object-level access boundaries between distinct test identities.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used by the controlled test.",
+        "required": true,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      },
+      "test_identity": {
+        "type": "string",
+        "description": "Reference to a securely configured, authorized test identity.",
+        "required": true
+      },
+      "resource_owner": {
+        "type": "string",
+        "description": "Reference to the resource owner's test identity.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "cross_user_access_denied": {
+        "type": "bool",
+        "description": "Whether cross-user access must be denied.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.roles",
+    "module": "api",
+    "name": "roles",
+    "description": "Checks role-based permissions against a declared role and test identity.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used by the controlled test.",
+        "required": true,
+        "allowedValues": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ]
+      },
+      "test_identity": {
+        "type": "string",
+        "description": "Reference to a securely configured, authorized test identity.",
+        "required": true
+      },
+      "role": {
+        "type": "string",
+        "description": "Role assigned to the test identity.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "access": {
+        "type": "string",
+        "description": "Expected access decision for this role and operation.",
+        "required": true,
+        "allowedValues": [
+          "ALLOW",
+          "DENY"
+        ]
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.backend_validation",
+    "module": "api",
+    "name": "backend_validation",
+    "description": "Reviews supported server-side input-validation and authorization patterns.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages included in the review.",
+        "required": true,
+        "minItems": 1
+      },
+      "inspect_validation": {
+        "type": "bool",
+        "description": "Inspect supported server-side validation patterns.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "server_side_validation": {
+        "type": "bool",
+        "description": "Whether required server-side validation must be present.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.http_methods",
+    "module": "api",
+    "name": "http_methods",
+    "description": "Checks permitted and protected HTTP methods on an authorized endpoint.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "allowed_methods": {
+        "type": "string_list",
+        "description": "HTTP methods declared as allowed.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "disallowed_methods_rejected": {
+        "type": "bool",
+        "description": "Whether undeclared methods must be rejected.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.sensitive_data",
+    "module": "api",
+    "name": "sensitive_data",
+    "description": "Checks API responses for configured sensitive fields.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "sensitive_fields": {
+        "type": "string_list",
+        "description": "Response field names treated as sensitive.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "sensitive_data_exposed": {
+        "type": "bool",
+        "description": "Whether exposure of configured sensitive fields is acceptable.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.excessive_data",
+    "module": "api",
+    "name": "excessive_data",
+    "description": "Compares API response fields with an explicit allowlist.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "allowed_fields": {
+        "type": "string_list",
+        "description": "Response fields allowed by the data-access policy.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "excessive_fields": {
+        "type": "int",
+        "description": "Maximum permitted count of fields outside the allowlist.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.transport_encryption",
+    "module": "api",
+    "name": "transport_encryption",
+    "description": "Reviews transport encryption evidence for an API endpoint.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {},
+    "expectations": {
+      "https_required": {
+        "type": "bool",
+        "description": "Whether HTTPS is required.",
+        "required": false
+      },
+      "tls_min_version": {
+        "type": "string",
+        "description": "Minimum acceptable TLS version.",
+        "required": false,
+        "allowedValues": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ]
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "api.encryption_at_rest",
+    "module": "api",
+    "name": "encryption_at_rest",
+    "description": "Reviews supplied evidence of encryption at rest; it cannot infer storage encryption from HTTP responses.",
+    "source": "optional",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "evidence_ref": {
+        "type": "string",
+        "description": "Reference to registered encryption-at-rest evidence.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "encrypted_at_rest": {
+        "type": "bool",
+        "description": "Whether encryption at rest must be demonstrated.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "code.static_analysis",
+    "module": "code",
+    "name": "static_analysis",
+    "description": "Coordinates the selected static application security rules.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages to analyze.",
+        "required": true,
+        "minItems": 1
+      },
+      "sql_injection": {
+        "type": "bool",
+        "description": "Enable SQL injection pattern checks.",
+        "required": false
+      },
+      "xss": {
+        "type": "bool",
+        "description": "Enable cross-site scripting pattern checks.",
+        "required": false
+      },
+      "command_injection": {
+        "type": "bool",
+        "description": "Enable command-injection pattern checks.",
+        "required": false
+      },
+      "input_validation": {
+        "type": "bool",
+        "description": "Enable input-validation pattern checks.",
+        "required": false
+      },
+      "cors": {
+        "type": "bool",
+        "description": "Enable CORS configuration checks.",
+        "required": false
+      },
+      "error_disclosure": {
+        "type": "bool",
+        "description": "Enable error-disclosure pattern checks.",
+        "required": false
+      },
+      "file_uploads": {
+        "type": "bool",
+        "description": "Enable file-upload handling checks.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "critical_findings": {
+        "type": "int",
+        "description": "Maximum permitted critical findings.",
+        "required": false,
+        "min": 0
+      },
+      "high_findings": {
+        "type": "int",
+        "description": "Maximum permitted high findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "code.sql_injection",
+    "module": "code",
+    "name": "sql_injection",
+    "description": "Detects potentially unsafe SQL query construction.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages to analyze.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "critical_findings": {
+        "type": "int",
+        "description": "Maximum permitted critical findings.",
+        "required": false,
+        "min": 0
+      },
+      "high_findings": {
+        "type": "int",
+        "description": "Maximum permitted high findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "code.xss",
+    "module": "code",
+    "name": "xss",
+    "description": "Detects potentially unsafe handling of untrusted web content.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages to analyze.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "critical_findings": {
+        "type": "int",
+        "description": "Maximum permitted critical findings.",
+        "required": false,
+        "min": 0
+      },
+      "high_findings": {
+        "type": "int",
+        "description": "Maximum permitted high findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "code.command_injection",
+    "module": "code",
+    "name": "command_injection",
+    "description": "Detects untrusted data reaching command execution.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages to analyze.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "critical_findings": {
+        "type": "int",
+        "description": "Maximum permitted critical findings.",
+        "required": false,
+        "min": 0
+      },
+      "high_findings": {
+        "type": "int",
+        "description": "Maximum permitted high findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "code.input_validation",
+    "module": "code",
+    "name": "input_validation",
+    "description": "Reviews supported server-side input-validation patterns.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages to analyze.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "critical_findings": {
+        "type": "int",
+        "description": "Maximum permitted critical findings.",
+        "required": false,
+        "min": 0
+      },
+      "high_findings": {
+        "type": "int",
+        "description": "Maximum permitted high findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "code.cors",
+    "module": "code",
+    "name": "cors",
+    "description": "Reviews potentially unsafe CORS configuration patterns.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages to analyze.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "critical_findings": {
+        "type": "int",
+        "description": "Maximum permitted critical findings.",
+        "required": false,
+        "min": 0
+      },
+      "high_findings": {
+        "type": "int",
+        "description": "Maximum permitted high findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "code.error_disclosure",
+    "module": "code",
+    "name": "error_disclosure",
+    "description": "Detects possible internal information exposure through errors.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages to analyze.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "critical_findings": {
+        "type": "int",
+        "description": "Maximum permitted critical findings.",
+        "required": false,
+        "min": 0
+      },
+      "high_findings": {
+        "type": "int",
+        "description": "Maximum permitted high findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "code.file_uploads",
+    "module": "code",
+    "name": "file_uploads",
+    "description": "Reviews file-upload validation and handling patterns.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages to analyze.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "critical_findings": {
+        "type": "int",
+        "description": "Maximum permitted critical findings.",
+        "required": false,
+        "min": 0
+      },
+      "high_findings": {
+        "type": "int",
+        "description": "Maximum permitted high findings.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.audit",
+    "module": "dependencies",
+    "name": "audit",
+    "description": "Coordinates supported dependency, lockfile, and package metadata checks.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "lockfile": {
+        "type": "string",
+        "description": "Path to the dependency lockfile.",
+        "required": false
+      },
+      "check_vulnerabilities": {
+        "type": "bool",
+        "description": "Compare dependencies with available vulnerability advisories.",
+        "required": false
+      },
+      "check_outdated": {
+        "type": "bool",
+        "description": "Identify outdated dependencies.",
+        "required": false
+      },
+      "check_unsupported": {
+        "type": "bool",
+        "description": "Identify unsupported package versions.",
+        "required": false
+      },
+      "inspect_install_scripts": {
+        "type": "bool",
+        "description": "Inspect package installation scripts.",
+        "required": false
+      },
+      "check_integrity": {
+        "type": "bool",
+        "description": "Inspect package integrity metadata.",
+        "required": false
+      },
+      "check_provenance": {
+        "type": "bool",
+        "description": "Inspect available package provenance metadata.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "critical_vulnerabilities": {
+        "type": "int",
+        "description": "Maximum permitted critical advisories.",
+        "required": false,
+        "min": 0
+      },
+      "high_vulnerabilities": {
+        "type": "int",
+        "description": "Maximum permitted high advisories.",
+        "required": false,
+        "min": 0
+      },
+      "lockfile_required": {
+        "type": "bool",
+        "description": "Whether a lockfile is required.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.vulnerabilities",
+    "module": "dependencies",
+    "name": "vulnerabilities",
+    "description": "Checks dependency versions against available vulnerability advisories.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "advisory_source": {
+        "type": "string",
+        "description": "Configured advisory data source or local database reference.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "critical_vulnerabilities": {
+        "type": "int",
+        "description": "Maximum permitted critical advisories.",
+        "required": false,
+        "min": 0
+      },
+      "high_vulnerabilities": {
+        "type": "int",
+        "description": "Maximum permitted high advisories.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.outdated",
+    "module": "dependencies",
+    "name": "outdated",
+    "description": "Identifies dependency versions that are outdated under the selected policy.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "package_manager": {
+        "type": "string",
+        "description": "Package manager used by the project.",
+        "required": false,
+        "allowedValues": [
+          "npm",
+          "yarn",
+          "pnpm"
+        ]
+      }
+    },
+    "expectations": {
+      "outdated_packages": {
+        "type": "int",
+        "description": "Maximum permitted outdated package count.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.unsupported",
+    "module": "dependencies",
+    "name": "unsupported",
+    "description": "Identifies packages or versions with known support limitations.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "package_manager": {
+        "type": "string",
+        "description": "Package manager used by the project.",
+        "required": false,
+        "allowedValues": [
+          "npm",
+          "yarn",
+          "pnpm"
+        ]
+      }
+    },
+    "expectations": {
+      "unsupported_packages": {
+        "type": "int",
+        "description": "Maximum permitted unsupported package count.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.lockfile",
+    "module": "dependencies",
+    "name": "lockfile",
+    "description": "Checks lockfile presence and consistency with the manifest.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "lockfile": {
+        "type": "string",
+        "description": "Path to the lockfile to validate.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "lockfile_required": {
+        "type": "bool",
+        "description": "Whether the lockfile must exist.",
+        "required": true
+      },
+      "lockfile_consistent": {
+        "type": "bool",
+        "description": "Whether the lockfile must match the manifest.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.install_scripts",
+    "module": "dependencies",
+    "name": "install_scripts",
+    "description": "Inspects dependency installation scripts for risky behavior.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "package_manager": {
+        "type": "string",
+        "description": "Package manager whose metadata is inspected.",
+        "required": false,
+        "allowedValues": [
+          "npm",
+          "yarn",
+          "pnpm"
+        ]
+      }
+    },
+    "expectations": {
+      "risky_install_scripts": {
+        "type": "int",
+        "description": "Maximum permitted risky installation scripts.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.integrity",
+    "module": "dependencies",
+    "name": "integrity",
+    "description": "Reviews available package integrity hashes and metadata.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {},
+    "expectations": {
+      "integrity_verified": {
+        "type": "bool",
+        "description": "Whether package integrity must be verified.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.provenance",
+    "module": "dependencies",
+    "name": "provenance",
+    "description": "Reviews available package provenance and attestation metadata.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {},
+    "expectations": {
+      "provenance_available": {
+        "type": "bool",
+        "description": "Whether provenance evidence is required.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "dependencies.third_party",
+    "module": "dependencies",
+    "name": "third_party",
+    "description": "Identifies third-party components requiring security review.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "include_dev_dependencies": {
+        "type": "bool",
+        "description": "Include development dependencies in the inventory.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "components_requiring_review": {
+        "type": "int",
+        "description": "Maximum permitted components requiring review.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.https",
+    "module": "web",
+    "name": "https",
+    "description": "Checks whether the configured website uses HTTPS as required.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {},
+    "expectations": {
+      "https_required": {
+        "type": "bool",
+        "description": "Whether HTTPS is required.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.tls",
+    "module": "web",
+    "name": "tls",
+    "description": "Inspects the observable TLS configuration of an authorized website.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {},
+    "expectations": {
+      "tls_min_version": {
+        "type": "string",
+        "description": "Minimum acceptable TLS version.",
+        "required": false,
+        "allowedValues": [
+          "TLSv1.2",
+          "TLSv1.3"
+        ]
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.certificates",
+    "module": "web",
+    "name": "certificates",
+    "description": "Checks certificate validity and configured expiry policy.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {},
+    "expectations": {
+      "certificate_valid": {
+        "type": "bool",
+        "description": "Whether the certificate must be valid.",
+        "required": true
+      },
+      "minimum_days_to_expiry": {
+        "type": "int",
+        "description": "Minimum remaining certificate validity in days.",
+        "required": false,
+        "min": 0,
+        "max": 825
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.security_headers",
+    "module": "web",
+    "name": "security_headers",
+    "description": "Inspects HTTP security headers against the declared policy.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {},
+    "expectations": {
+      "https_required": {
+        "type": "bool",
+        "description": "Whether HTTPS is required.",
+        "required": false
+      },
+      "hsts_required": {
+        "type": "bool",
+        "description": "Whether HSTS is required.",
+        "required": false
+      },
+      "csp_required": {
+        "type": "bool",
+        "description": "Whether Content Security Policy is required.",
+        "required": false
+      },
+      "x_content_type_options": {
+        "type": "string",
+        "description": "Required X-Content-Type-Options value.",
+        "required": false,
+        "allowedValues": [
+          "nosniff"
+        ]
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.insecure_transport",
+    "module": "web",
+    "name": "insecure_transport",
+    "description": "Detects configured sensitive data transmitted over unencrypted HTTP.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "sensitive_paths": {
+        "type": "string_list",
+        "description": "Paths whose transport must be inspected.",
+        "required": false,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "sensitive_data_over_http": {
+        "type": "bool",
+        "description": "Whether sensitive data over HTTP is acceptable.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.public_resources",
+    "module": "web",
+    "name": "public_resources",
+    "description": "Checks configured resource paths for unintended public exposure.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "sensitive_paths": {
+        "type": "string_list",
+        "description": "Resource paths that must not be publicly exposed.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "exposed_resources": {
+        "type": "int",
+        "description": "Maximum permitted exposed resource count.",
+        "required": false,
+        "min": 0
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.source_maps",
+    "module": "web",
+    "name": "source_maps",
+    "description": "Checks whether source maps are publicly exposed contrary to policy.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "source_map_paths": {
+        "type": "string_list",
+        "description": "Source-map paths to inspect.",
+        "required": false,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "source_maps_exposed": {
+        "type": "bool",
+        "description": "Whether public source-map exposure is acceptable.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.debug_mode",
+    "module": "web",
+    "name": "debug_mode",
+    "description": "Reviews available source or runtime evidence for enabled debug behavior.",
+    "source": "optional",
+    "target": "optional",
+    "requireAnyInput": true,
+    "authorizationRequired": true,
+    "options": {},
+    "expectations": {
+      "debug_enabled": {
+        "type": "bool",
+        "description": "Whether debug mode may be enabled.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.error_disclosure",
+    "module": "web",
+    "name": "error_disclosure",
+    "description": "Checks web responses for internal error details.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {},
+    "expectations": {
+      "error_details_exposed": {
+        "type": "bool",
+        "description": "Whether internal error details may be exposed.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "web.csrf",
+    "module": "web",
+    "name": "csrf",
+    "description": "Reviews anti-CSRF controls on configured state-changing routes.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used for the state-changing request.",
+        "required": false,
+        "allowedValues": [
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ]
+      },
+      "form_paths": {
+        "type": "string_list",
+        "description": "Form or route paths included in the review.",
+        "required": false,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "csrf_protection_enabled": {
+        "type": "bool",
+        "description": "Whether applicable CSRF protection must be enabled.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "monitoring.security_logs",
+    "module": "monitoring",
+    "name": "security_logs",
+    "description": "Reviews available evidence of security-event logging.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "log_paths": {
+        "type": "string_list",
+        "description": "Log paths included in the review.",
+        "required": false,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "security_events_logged": {
+        "type": "bool",
+        "description": "Whether required security events must be logged.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "monitoring.sensitive_logs",
+    "module": "monitoring",
+    "name": "sensitive_logs",
+    "description": "Detects potentially sensitive values in accessible application logs.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "detect_tokens": {
+        "type": "bool",
+        "description": "Detect token-like values.",
+        "required": false
+      },
+      "detect_passwords": {
+        "type": "bool",
+        "description": "Detect password-like values.",
+        "required": false
+      },
+      "detect_personal_data": {
+        "type": "bool",
+        "description": "Detect configured personal-data patterns.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "sensitive_data_exposed": {
+        "type": "bool",
+        "description": "Whether sensitive data exposure in logs is acceptable.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "monitoring.exception_handling",
+    "module": "monitoring",
+    "name": "exception_handling",
+    "description": "Reviews exception handling and error logging patterns.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "languages": {
+        "type": "string_list",
+        "description": "Source languages included in the review.",
+        "required": false,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "sensitive_errors_exposed": {
+        "type": "bool",
+        "description": "Whether sensitive exception details may be exposed.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "monitoring.alerts",
+    "module": "monitoring",
+    "name": "alerts",
+    "description": "Reviews supplied monitoring and alert configuration evidence.",
+    "source": "optional",
+    "target": "optional",
+    "requireAnyInput": true,
+    "authorizationRequired": false,
+    "options": {
+      "evidence_ref": {
+        "type": "string",
+        "description": "Reference to registered alerting configuration or evidence.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "security_alerts_configured": {
+        "type": "bool",
+        "description": "Whether required security alerts must be configured.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "monitoring.health_check",
+    "module": "monitoring",
+    "name": "health_check",
+    "description": "Checks the configured health endpoint and expected response.",
+    "source": "optional",
+    "target": "required",
+    "requireAnyInput": false,
+    "authorizationRequired": true,
+    "options": {
+      "method": {
+        "type": "string",
+        "description": "HTTP method used for the health check.",
+        "required": false,
+        "allowedValues": [
+          "GET",
+          "HEAD"
+        ]
+      },
+      "timeout_ms": {
+        "type": "int",
+        "description": "Maximum request duration in milliseconds.",
+        "required": true,
+        "min": 1,
+        "max": 30000
+      }
+    },
+    "expectations": {
+      "status_code": {
+        "type": "int",
+        "description": "Expected HTTP response status code.",
+        "required": true,
+        "min": 100,
+        "max": 599
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.configuration",
+    "module": "production",
+    "name": "configuration",
+    "description": "Coordinates supported production configuration checks.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "check_environment": {
+        "type": "bool",
+        "description": "Inspect environment configuration.",
+        "required": false
+      },
+      "check_debug": {
+        "type": "bool",
+        "description": "Inspect debug settings.",
+        "required": false
+      },
+      "check_timeouts": {
+        "type": "bool",
+        "description": "Inspect timeout settings.",
+        "required": false
+      },
+      "check_retries": {
+        "type": "bool",
+        "description": "Inspect retry settings.",
+        "required": false
+      },
+      "check_external_dependencies": {
+        "type": "bool",
+        "description": "Inspect external service configuration.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "debug_enabled": {
+        "type": "bool",
+        "description": "Whether debug mode may be enabled.",
+        "required": false
+      },
+      "production_environment": {
+        "type": "bool",
+        "description": "Whether production environment settings are required.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.environment",
+    "module": "production",
+    "name": "environment",
+    "description": "Checks deployment environment settings against production policy.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {},
+    "expectations": {
+      "production_environment": {
+        "type": "bool",
+        "description": "Whether production environment configuration is required.",
+        "required": true
+      },
+      "debug_enabled": {
+        "type": "bool",
+        "description": "Whether debug mode may be enabled.",
+        "required": false
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.debug",
+    "module": "production",
+    "name": "debug",
+    "description": "Checks debug configuration using local or authorized runtime evidence.",
+    "source": "optional",
+    "target": "optional",
+    "requireAnyInput": true,
+    "authorizationRequired": true,
+    "options": {},
+    "expectations": {
+      "debug_enabled": {
+        "type": "bool",
+        "description": "Whether debug mode may be enabled.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.timeouts",
+    "module": "production",
+    "name": "timeouts",
+    "description": "Reviews configured request, service, and process timeouts.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {},
+    "expectations": {
+      "timeouts_configured": {
+        "type": "bool",
+        "description": "Whether bounded timeouts must be configured.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.retries",
+    "module": "production",
+    "name": "retries",
+    "description": "Reviews retry policies for bounded and safe behavior.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {},
+    "expectations": {
+      "retries_bounded": {
+        "type": "bool",
+        "description": "Whether retry behavior must be bounded.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.backup",
+    "module": "production",
+    "name": "backup",
+    "description": "Reviews backup configuration and available backup evidence.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "evidence_ref": {
+        "type": "string",
+        "description": "Reference to registered backup evidence.",
+        "required": false
+      }
+    },
+    "expectations": {
+      "backups_configured": {
+        "type": "bool",
+        "description": "Whether backup configuration is required.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.restore",
+    "module": "production",
+    "name": "restore",
+    "description": "Reviews evidence that restoration procedures have been tested.",
+    "source": "optional",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "evidence_ref": {
+        "type": "string",
+        "description": "Reference to registered restoration-test evidence.",
+        "required": true
+      }
+    },
+    "expectations": {
+      "restoration_tested": {
+        "type": "bool",
+        "description": "Whether a successful restoration test must be evidenced.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.external_dependencies",
+    "module": "production",
+    "name": "external_dependencies",
+    "description": "Reviews configuration and resilience controls for external services.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {},
+    "expectations": {
+      "external_dependencies_configured": {
+        "type": "bool",
+        "description": "Whether external dependencies must be explicitly configured.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  },
+  {
+    "id": "production.deployment_policy",
+    "module": "production",
+    "name": "deployment_policy",
+    "description": "Evaluates project configuration against declared deployment controls.",
+    "source": "required",
+    "target": "forbidden",
+    "requireAnyInput": false,
+    "authorizationRequired": false,
+    "options": {
+      "required_controls": {
+        "type": "string_list",
+        "description": "Deployment controls that must be evidenced.",
+        "required": true,
+        "minItems": 1
+      }
+    },
+    "expectations": {
+      "policy_compliant": {
+        "type": "bool",
+        "description": "Whether all required deployment controls must be satisfied.",
+        "required": true
+      }
+    },
+    "implementationStatus": "implemented"
+  }
+]

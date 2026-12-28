@@ -1,0 +1,15 @@
+// Metadata check; does not hash installed package bytes.
+let result = check "Backend npm lockfile integrity metadata" {
+  use dependencies.integrity;
+  source "backend";
+  expect { integrity_verified: true; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

@@ -1,0 +1,16 @@
+// Backend npm lockfile consistency
+let result = check "Backend npm lockfile consistency" {
+  use dependencies.lockfile;
+  source "backend";
+  options { lockfile: "package-lock.json"; }
+  expect { lockfile_required: true; lockfile_consistent: true; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

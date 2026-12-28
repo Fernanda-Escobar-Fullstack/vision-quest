@@ -1,0 +1,2 @@
+// An unsupported verifier option must be rejected by semantic validation.
+let outcome = check "sample-api" { use api.authentication_required; source "source/safe.ts";target "http://127.0.0.1:3333/"; options { method: "GET"; unknown_configuration_field: true; } expect { unauthenticated_denied: true; } };

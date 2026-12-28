@@ -1,0 +1,9 @@
+// Reads recorded security results without claiming to perform a new scan.
+let outcome = check "sample-authentication" { use authentication.brute_force; source "source/safe.ts";target "http://127.0.0.1:3333/"; options { method: "GET"; username_field: "fixture"; password_field: "fixture"; test_identity: "fixture"; max_attempts: 1; window_seconds: 1; } expect { protection_enabled: true; blocked_after_limit: true; } };
+let risk = outcome.findings_count * 3;
+if (outcome.status == "NOT_VERIFIED" && risk == 6) { print("review"); }
+print(outcome.evidence_refs);
+print(outcome.finding_refs);
+print(outcome.origin);
+print(outcome.execution_status);
+assert(outcome.status != "PASS");

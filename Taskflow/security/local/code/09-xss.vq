@@ -1,0 +1,16 @@
+// Heuristic source scan: absence of findings may legitimately be NOT_VERIFIED.
+let result = check "TaskFlow xss source review" {
+  use code.xss;
+  source "frontend/src";
+  options { languages: ["typescript", "tsx"]; }
+  expect { critical_findings: 0; high_findings: 0; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

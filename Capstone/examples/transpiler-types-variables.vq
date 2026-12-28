@@ -1,0 +1,15 @@
+// Demonstrates C11 scalar declarations, assignments, and lexical scopes.
+let maxAttempts = 3;
+let riskPoints = 0;
+let approved = true;
+let label = "Security review";
+
+riskPoints = maxAttempts * 2;
+
+if (approved) {
+  let label = "Approved";
+  print(label);
+  print(riskPoints);
+}
+
+print(label);

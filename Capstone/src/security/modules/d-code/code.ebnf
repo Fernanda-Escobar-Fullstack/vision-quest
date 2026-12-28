@@ -1,0 +1,68 @@
+// Derived current-catalogue contract profile; not a separate parser.
+// Shared syntax is defined in src/language/grammar/visionquest.ebnf.
+code_verifier_reference = "code", ".", code_verifier_name ;
+code_verifier_name = "static_analysis" | "sql_injection" | "xss" | "command_injection" | "cors" ;
+
+// code.static_analysis: source=required, target=forbidden, authorization_required=false.
+// Required option fields: languages.
+code_static_analysis_option_entry = "languages", ":", string_list_config_value, ";"
+  | "sql_injection", ":", boolean_config_value, ";"
+  | "xss", ":", boolean_config_value, ";"
+  | "command_injection", ":", boolean_config_value, ";"
+  | "cors", ":", boolean_config_value, ";"
+  | "file_uploads", ":", boolean_config_value, ";"
+  | "error_disclosure", ":", boolean_config_value, ";"
+  | "input_validation", ":", boolean_config_value, ";" ;
+// languages: {"type":"string_list","description":"Source languages to analyze.","required":true,"minItems":1}.
+// sql_injection: {"type":"bool","description":"Enable SQL injection pattern checks.","required":false}.
+// xss: {"type":"bool","description":"Enable cross-site scripting pattern checks.","required":false}.
+// command_injection: {"type":"bool","description":"Enable command-injection pattern checks.","required":false}.
+// cors: {"type":"bool","description":"Enable CORS configuration checks.","required":false}.
+// file_uploads: {"type":"bool","description":"Enable file-upload handling checks.","required":false}.
+// error_disclosure: {"type":"bool","description":"Enable error-disclosure pattern checks.","required":false}.
+// input_validation: {"type":"bool","description":"Enable input-validation pattern checks.","required":false}.
+// Required expectation fields: none.
+code_static_analysis_expectation_entry = "critical_findings", ":", integer_config_value, ";"
+  | "high_findings", ":", integer_config_value, ";" ;
+// critical_findings: {"type":"int","description":"Maximum permitted critical findings.","required":false,"min":0,"comparison":"maximum"}.
+// high_findings: {"type":"int","description":"Maximum permitted high findings.","required":false,"min":0,"comparison":"maximum"}.
+
+// code.sql_injection: source=required, target=forbidden, authorization_required=false.
+// Required option fields: languages.
+code_sql_injection_option_entry = "languages", ":", string_list_config_value, ";" ;
+// languages: {"type":"string_list","description":"Source languages to analyze.","required":true,"minItems":1}.
+// Required expectation fields: none.
+code_sql_injection_expectation_entry = "critical_findings", ":", integer_config_value, ";"
+  | "high_findings", ":", integer_config_value, ";" ;
+// critical_findings: {"type":"int","description":"Maximum permitted critical findings.","required":false,"min":0,"comparison":"maximum"}.
+// high_findings: {"type":"int","description":"Maximum permitted high findings.","required":false,"min":0,"comparison":"maximum"}.
+
+// code.xss: source=required, target=forbidden, authorization_required=false.
+// Required option fields: languages.
+code_xss_option_entry = "languages", ":", string_list_config_value, ";" ;
+// languages: {"type":"string_list","description":"Source languages to analyze.","required":true,"minItems":1}.
+// Required expectation fields: none.
+code_xss_expectation_entry = "critical_findings", ":", integer_config_value, ";"
+  | "high_findings", ":", integer_config_value, ";" ;
+// critical_findings: {"type":"int","description":"Maximum permitted critical findings.","required":false,"min":0,"comparison":"maximum"}.
+// high_findings: {"type":"int","description":"Maximum permitted high findings.","required":false,"min":0,"comparison":"maximum"}.
+
+// code.command_injection: source=required, target=forbidden, authorization_required=false.
+// Required option fields: languages.
+code_command_injection_option_entry = "languages", ":", string_list_config_value, ";" ;
+// languages: {"type":"string_list","description":"Source languages to analyze.","required":true,"minItems":1}.
+// Required expectation fields: none.
+code_command_injection_expectation_entry = "critical_findings", ":", integer_config_value, ";"
+  | "high_findings", ":", integer_config_value, ";" ;
+// critical_findings: {"type":"int","description":"Maximum permitted critical findings.","required":false,"min":0,"comparison":"maximum"}.
+// high_findings: {"type":"int","description":"Maximum permitted high findings.","required":false,"min":0,"comparison":"maximum"}.
+
+// code.cors: source=required, target=forbidden, authorization_required=false.
+// Required option fields: languages.
+code_cors_option_entry = "languages", ":", string_list_config_value, ";" ;
+// languages: {"type":"string_list","description":"Source languages to analyze.","required":true,"minItems":1}.
+// Required expectation fields: none.
+code_cors_expectation_entry = "critical_findings", ":", integer_config_value, ";"
+  | "high_findings", ":", integer_config_value, ";" ;
+// critical_findings: {"type":"int","description":"Maximum permitted critical findings.","required":false,"min":0,"comparison":"maximum"}.
+// high_findings: {"type":"int","description":"Maximum permitted high findings.","required":false,"min":0,"comparison":"maximum"}.

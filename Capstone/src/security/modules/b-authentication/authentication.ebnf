@@ -1,0 +1,78 @@
+// Derived current-catalogue contract profile; not a separate parser.
+// Shared syntax is defined in src/language/grammar/visionquest.ebnf.
+authentication_verifier_reference = "authentication", ".", authentication_verifier_name ;
+authentication_verifier_name = "rate_limit" | "brute_force" | "session_cookies" | "token_security" | "logout" ;
+
+// authentication.rate_limit: source=optional, target=required, authorization_required=true.
+// Required option fields: method, username_field, password_field, test_identity, max_attempts, window_seconds.
+authentication_rate_limit_option_entry = "method", ":", string_config_value, ";"
+  | "username_field", ":", string_config_value, ";"
+  | "password_field", ":", string_config_value, ";"
+  | "test_identity", ":", string_config_value, ";"
+  | "max_attempts", ":", integer_config_value, ";"
+  | "window_seconds", ":", integer_config_value, ";" ;
+// method: {"type":"string","description":"HTTP method used by the controlled test.","required":true,"allowedValues":["GET","POST","PUT","PATCH","DELETE","HEAD","OPTIONS"]}.
+// username_field: {"type":"string","description":"Request field containing the test username.","required":true}.
+// password_field: {"type":"string","description":"Request field containing the test password.","required":true}.
+// test_identity: {"type":"string","description":"Reference to a securely configured, authorized test identity.","required":true}.
+// max_attempts: {"type":"int","description":"Maximum number of controlled authentication attempts.","required":true,"min":1,"max":100,"comparison":"maximum"}.
+// window_seconds: {"type":"int","description":"Time window for the bounded test in seconds.","required":true,"min":1,"max":3600}.
+// Required expectation fields: protection_enabled, blocked_after_limit.
+authentication_rate_limit_expectation_entry = "protection_enabled", ":", boolean_config_value, ";"
+  | "blocked_after_limit", ":", boolean_config_value, ";" ;
+// protection_enabled: {"type":"bool","description":"Whether rate limiting must be enabled.","required":true}.
+// blocked_after_limit: {"type":"bool","description":"Whether requests beyond the configured limit must be blocked.","required":true}.
+
+// authentication.brute_force: source=optional, target=required, authorization_required=true.
+// Required option fields: method, username_field, password_field, test_identity, max_attempts, window_seconds.
+authentication_brute_force_option_entry = "method", ":", string_config_value, ";"
+  | "username_field", ":", string_config_value, ";"
+  | "password_field", ":", string_config_value, ";"
+  | "test_identity", ":", string_config_value, ";"
+  | "max_attempts", ":", integer_config_value, ";"
+  | "window_seconds", ":", integer_config_value, ";" ;
+// method: {"type":"string","description":"HTTP method used by the controlled test.","required":true,"allowedValues":["GET","POST","PUT","PATCH","DELETE","HEAD","OPTIONS"]}.
+// username_field: {"type":"string","description":"Request field containing the test username.","required":true}.
+// password_field: {"type":"string","description":"Request field containing the test password.","required":true}.
+// test_identity: {"type":"string","description":"Reference to a securely configured, authorized test identity.","required":true}.
+// max_attempts: {"type":"int","description":"Maximum number of controlled authentication attempts.","required":true,"min":1,"max":100,"comparison":"maximum"}.
+// window_seconds: {"type":"int","description":"Time window for the bounded test in seconds.","required":true,"min":1,"max":3600}.
+// Required expectation fields: protection_enabled, blocked_after_limit.
+authentication_brute_force_expectation_entry = "protection_enabled", ":", boolean_config_value, ";"
+  | "blocked_after_limit", ":", boolean_config_value, ";" ;
+// protection_enabled: {"type":"bool","description":"Whether brute-force protection must be enabled.","required":true}.
+// blocked_after_limit: {"type":"bool","description":"Whether attempts beyond the configured limit must be blocked.","required":true}.
+
+// authentication.session_cookies: source=optional, target=required, authorization_required=true.
+// Required option fields: session_cookie.
+authentication_session_cookies_option_entry = "session_cookie", ":", string_config_value, ";"
+  | "method", ":", string_config_value, ";" ;
+// session_cookie: {"type":"string","description":"Name of the session cookie to inspect.","required":true}.
+// method: {"type":"string","description":"HTTP method used to reach the session endpoint.","required":false,"allowedValues":["GET","POST","PUT","PATCH","DELETE","HEAD","OPTIONS"]}.
+// Required expectation fields: none.
+authentication_session_cookies_expectation_entry = "secure", ":", boolean_config_value, ";"
+  | "http_only", ":", boolean_config_value, ";"
+  | "same_site", ":", string_config_value, ";" ;
+// secure: {"type":"bool","description":"Whether the Secure attribute is required.","required":false}.
+// http_only: {"type":"bool","description":"Whether the HttpOnly attribute is required.","required":false}.
+// same_site: {"type":"string","description":"Required SameSite policy.","required":false,"allowedValues":["Strict","Lax","None"]}.
+
+// authentication.token_security: source=optional, target=optional, authorization_required=true.
+// Required option fields: none.
+authentication_token_security_option_entry = "token_storage_locations", ":", string_list_config_value, ";"
+  | "inspect_frontend", ":", boolean_config_value, ";" ;
+// token_storage_locations: {"type":"string_list","description":"Known token storage locations or configuration keys.","required":false,"minItems":1}.
+// inspect_frontend: {"type":"bool","description":"Inspect browser-facing token storage patterns.","required":false}.
+// Required expectation fields: none.
+authentication_token_security_expectation_entry = "tokens_exposed", ":", boolean_config_value, ";" ;
+// tokens_exposed: {"type":"bool","description":"Whether exposed tokens are acceptable.","required":false}.
+
+// authentication.logout: source=optional, target=required, authorization_required=true.
+// Required option fields: method, test_identity.
+authentication_logout_option_entry = "method", ":", string_config_value, ";"
+  | "test_identity", ":", string_config_value, ";" ;
+// method: {"type":"string","description":"HTTP method used for logout.","required":true,"allowedValues":["GET","POST","PUT","PATCH","DELETE"]}.
+// test_identity: {"type":"string","description":"Reference to a securely configured, authorized test identity.","required":true}.
+// Required expectation fields: session_invalidated.
+authentication_logout_expectation_entry = "session_invalidated", ":", boolean_config_value, ";" ;
+// session_invalidated: {"type":"bool","description":"Whether the session must be invalidated after logout.","required":true}.

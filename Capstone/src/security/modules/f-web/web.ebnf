@@ -1,0 +1,42 @@
+// Derived current-catalogue contract profile; not a separate parser.
+// Shared syntax is defined in src/language/grammar/visionquest.ebnf.
+web_verifier_reference = "web", ".", web_verifier_name ;
+web_verifier_name = "https" | "security_headers" | "public_resources" | "debug_mode" | "error_disclosure" ;
+
+// web.https: source=optional, target=required, authorization_required=true.
+// Required option fields: none.
+// Required expectation fields: https_required.
+web_https_expectation_entry = "https_required", ":", boolean_config_value, ";" ;
+// https_required: {"type":"bool","description":"Whether HTTPS is required.","required":true}.
+
+// web.security_headers: source=optional, target=required, authorization_required=true.
+// Required option fields: none.
+// Required expectation fields: none.
+web_security_headers_expectation_entry = "https_required", ":", boolean_config_value, ";"
+  | "hsts_required", ":", boolean_config_value, ";"
+  | "csp_required", ":", boolean_config_value, ";"
+  | "x_content_type_options", ":", string_config_value, ";" ;
+// https_required: {"type":"bool","description":"Whether HTTPS is required.","required":false}.
+// hsts_required: {"type":"bool","description":"Whether HSTS is required.","required":false}.
+// csp_required: {"type":"bool","description":"Whether Content Security Policy is required.","required":false}.
+// x_content_type_options: {"type":"string","description":"Required X-Content-Type-Options value.","required":false,"allowedValues":["nosniff"]}.
+
+// web.public_resources: source=optional, target=required, authorization_required=true.
+// Required option fields: sensitive_paths.
+web_public_resources_option_entry = "sensitive_paths", ":", string_list_config_value, ";" ;
+// sensitive_paths: {"type":"string_list","description":"Resource paths that must not be publicly exposed.","required":true,"minItems":1}.
+// Required expectation fields: none.
+web_public_resources_expectation_entry = "exposed_resources", ":", integer_config_value, ";" ;
+// exposed_resources: {"type":"int","description":"Maximum permitted exposed resource count.","required":false,"min":0,"comparison":"maximum"}.
+
+// web.debug_mode: source=optional, target=optional, authorization_required=true.
+// Required option fields: none.
+// Required expectation fields: debug_enabled.
+web_debug_mode_expectation_entry = "debug_enabled", ":", boolean_config_value, ";" ;
+// debug_enabled: {"type":"bool","description":"Whether debug mode may be enabled.","required":true}.
+
+// web.error_disclosure: source=optional, target=required, authorization_required=true.
+// Required option fields: none.
+// Required expectation fields: none.
+web_error_disclosure_expectation_entry = "error_details_exposed", ":", boolean_config_value, ";" ;
+// error_details_exposed: {"type":"bool","description":"Whether internal error details may be exposed.","required":false}.

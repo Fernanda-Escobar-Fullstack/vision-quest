@@ -1,0 +1,16 @@
+// Source heuristics only; do not infer full error-handling security.
+let result = check "Backend exception disclosure review" {
+  use monitoring.exception_handling;
+  source "backend/src";
+  options { languages: ["javascript"]; }
+  expect { sensitive_errors_exposed: false; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

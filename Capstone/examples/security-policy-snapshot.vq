@@ -1,0 +1,22 @@
+// Reuses a previously recorded verification result without triggering a new scan.
+let recorded = check "local secrets scan" {
+    use secrets.hardcoded;
+    source "assets/safe.ts";
+    expect { exposed_secrets: 0; }
+};
+
+// Keep the historical status and provenance visible to policy consumers.
+print(recorded.origin);
+print(recorded.analysis_id);
+print(recorded.status);
+print(recorded.findings_count);
+print(recorded.evidence_refs);
+print(recorded.finding_refs);
+
+// Never treat missing or incomplete verification as a successful scan.
+if (recorded.status == "FAIL" || recorded.status == "WARNING") {
+    print("Security review required");
+}
+if (recorded.status == "NOT_VERIFIED") {
+    print("Verification incomplete");
+}

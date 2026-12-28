@@ -1,0 +1,16 @@
+// The allowlist must match actual /api/health response; otherwise FAIL is informative.
+let result = check "Health JSON allowlisted fields" {
+  use api.excessive_data;
+  target "http://127.0.0.1:3001/api/health";
+  options { allowed_fields: ["ok", "status", "uptime", "service", "timestamp"]; }
+  expect { excessive_fields: 0; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

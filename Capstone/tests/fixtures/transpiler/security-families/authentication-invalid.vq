@@ -1,0 +1,2 @@
+// An unsupported verifier option must be rejected by semantic validation.
+let outcome = check "sample-authentication" { use authentication.brute_force; source "source/safe.ts";target "http://127.0.0.1:3333/"; options { method: "GET"; username_field: "fixture"; password_field: "fixture"; test_identity: "fixture"; max_attempts: 1; window_seconds: 1; unknown_configuration_field: true; } expect { protection_enabled: true; blocked_after_limit: true; } };

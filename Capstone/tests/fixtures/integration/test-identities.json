@@ -1,0 +1,11 @@
+{
+  "owner": {
+    "username": "fixture-owner",
+    "password": "dummy-only-never-real",
+    "invalidPassword": "dummy-invalid-never-real",
+    "sessionCookie": "sid=owner",
+    "protectedPath": "/protected",
+    "role": "user"
+  },
+  "admin": { "username": "fixture-admin", "role": "admin", "sessionCookie": "sid=admin" }
+}

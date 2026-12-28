@@ -1,0 +1,15 @@
+// Phase 3: A scalar program supported by the initial C transpiler.
+let remaining = 3;
+let total = 0;
+
+while (remaining > 0) {
+  total = total + remaining;
+  remaining = remaining - 1;
+}
+
+if (total == 6) {
+  print("Vision Quest C transpiler");
+  print(total);
+} else {
+  assert(false);
+}

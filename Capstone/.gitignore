@@ -1,0 +1,72 @@
+
+# ==========================================
+# VISION QUEST — GITIGNORE
+# ==========================================
+
+# Dependencies
+node_modules/
+.tmp-npm-cache/
+
+# Build and distribution output
+dist/
+build/
+coverage/
+release/
+*.tsbuildinfo
+*.log
+
+# Vision Quest local runtime data
+.visionquest/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Generated compiler artifacts in examples
+/examples/*.wasm
+/examples/*.wat
+/examples/*.manifest.json
+/examples/*.s
+/examples/*.s.c
+/examples/*.c
+# Security-bridge C output is a regression fixture used by the test suite.
+!/examples/security-bridge.c
+/examples/sample-project/*.c
+/examples/basic
+/examples/operators-control-flow
+/examples/security-bridge
+/examples/security-policy-snapshot
+/examples/sample-project/main
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Generated documentation
+/docs/site/dist/
+
+# Generated VS Code extension files
+/extension/out/
+/extension/media/
+/extension/resources/icon.png
+/extension/LICENSE
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Generated security audit reports (scenario fixtures stay tracked)
+/security-tests/results/
+
+# Generated npm packages
+*.tgz

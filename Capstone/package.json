@@ -1,0 +1,54 @@
+{
+  "name": "visionquest-capstone",
+  "version": "0.1.4",
+  "private": true,
+  "bin": {
+    "visionquest": "dist/cli/visionquest.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "vq": "node --experimental-strip-types src/cli/visionquest.ts",
+    "build": "npm run build:docs && npm run build:extension",
+    "build:package": "npm run build:docs && node scripts/clean-package.mjs && tsc -p tsconfig.package.json && node scripts/copy-package-assets.mjs",
+    "build:docs": "node --experimental-strip-types scripts/build-docs.mjs",
+    "docs:serve": "npm run build:docs && python3 -m http.server 4173 --directory docs/site/dist",
+    "build:extension": "npm run build:docs && tsc -p extension/tsconfig.json && node scripts/copy-extension-assets.mjs",
+    "package:extension": "npm run build:extension && node scripts/package-extension.mjs",
+    "test:language": "node --experimental-strip-types --test tests/unit/language/lexer.test.mjs tests/unit/language/parser.test.mjs tests/unit/language/semantic.test.mjs tests/unit/language/trace-security.test.mjs",
+    "test:optimizer": "node --experimental-strip-types --test tests/unit/language/arithmetic-optimizer.test.mjs tests/unit/language/control-flow-optimizer.test.mjs tests/unit/language/optimizer.test.mjs tests/unit/language/optimization-diagnostics.test.mjs tests/unit/language/optimization-pipeline.test.mjs tests/unit/language/security-aware-optimizer.test.mjs",
+    "test:targets": "node --experimental-strip-types --test tests/integration/compilation-targets.test.mjs tests/integration/official-cli.test.mjs",
+    "audit:security:verifiers": "node --experimental-strip-types security-tests/run-audit.mjs",
+    "audit:security": "npm run audit:security:verifiers && npm run test:targets",
+    "demo:toolchain": "node --experimental-strip-types scripts/demo-toolchain.mjs",
+    "verify:all": "npm run typecheck && npm run build:package && npm run test:language && npm run test:optimizer && npm run audit:security && npm run test:extension && npm run demo:toolchain",
+    "test:extension": "node --test extension/test/*.test.mjs",
+    "release:local": "npm run validate && npm run verify:all && npm run package:extension",
+    "prepack": "npm run build:package",
+    "prepare": "npm run build:package",
+    "transpile:example": "node --experimental-strip-types scripts/transpile-example.mjs",
+    "transpile:project": "node --experimental-strip-types scripts/transpile-project.mjs",
+    "run:secure-c": "node --experimental-strip-types scripts/run-secure-c.mjs",
+    "check:syntax": "node scripts/check-syntax.mjs",
+    "check:conventions": "node scripts/check-conventions.mjs",
+    "typecheck": "tsc --noEmit",
+    "validate": "npm run check:conventions && npm run check:syntax && npm test",
+    "run:snapshot-c": "node --experimental-strip-types scripts/run-snapshot-c.mjs",
+    "demo:math": "node --experimental-strip-types scripts/demo-math-optimization.mjs",
+    "demo:integrated": "node --experimental-strip-types scripts/demo-integrated-security.mjs"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.7.0",
+    "@types/node": "^22.0.0",
+    "typescript": "~5.8.3"
+  }
+}

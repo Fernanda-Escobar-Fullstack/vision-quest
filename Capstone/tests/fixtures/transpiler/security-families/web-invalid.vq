@@ -1,0 +1,2 @@
+// An unsupported verifier option must be rejected by semantic validation.
+let outcome = check "sample-web" { use web.debug_mode; source "source/safe.ts"; options { unknown_configuration_field: true; } expect { debug_enabled: false; } };

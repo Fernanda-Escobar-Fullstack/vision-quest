@@ -1,0 +1,7 @@
+let value = 3;
+let multiplier = 5;
+let result = value * multiplier;
+while (result > 0) {
+    result = result - 1;
+}
+print(result);

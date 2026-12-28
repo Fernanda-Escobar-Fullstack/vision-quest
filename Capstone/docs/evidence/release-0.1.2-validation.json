@@ -1,0 +1,56 @@
+{
+  "package": "visionquest-capstone",
+  "version": "0.1.2",
+  "help": true,
+  "docs": true,
+  "catalogue": 40,
+  "counts": {
+    "secrets": 5,
+    "authentication": 5,
+    "api": 5,
+    "code": 5,
+    "dependencies": 5,
+    "web": 5,
+    "monitoring": 5,
+    "production": 5
+  },
+  "firstPolicy": "PASS",
+  "runAll": "PASS",
+  "storedReports": 2,
+  "integratedDemoIncluded": true,
+  "guideSections": 19,
+  "validationDate": "2026-12-10",
+  "tests": {
+    "passed": 401,
+    "failed": 0,
+    "skipped": 0,
+    "finalDocumentationTests": 5
+  },
+  "verifyAll": true,
+  "archive": {
+    "path": "/home/university/Documentos/Lenguajes Progra/capstone/release/visionquest-capstone-0.1.2.tgz",
+    "bytes": 963157,
+    "sha256": "2355ea66ecefa8eb68d61bdb4b185195a4948b711dc6525d12c711448b97fe6c",
+    "published": false,
+    "files": 155
+  },
+  "extensionVersion": "1.0.0",
+  "browser": {
+    "languages": [
+      "en",
+      "es"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "horizontalPageOverflow": false,
+    "copyFeedback": true,
+    "brokenInternalAnchors": 0,
+    "consoleErrors": 0
+  }
+}

@@ -1,0 +1,16 @@
+// Specific paths only; custom SPA fallback responses may require interpretation.
+let result = check "Sensitive public resource routes" {
+  use web.public_resources;
+  target "http://127.0.0.1:3001";
+  options { sensitive_paths: ["/.env", "/package.json", "/backend/data/taskflow.sqlite"]; }
+  expect { exposed_resources: 0; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

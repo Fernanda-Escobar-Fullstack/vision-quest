@@ -1,0 +1,11 @@
+db.query(`SELECT * FROM users WHERE id=${request.query.id}`);
+exec(`convert ${request.body.file}`);
+upload(request.files.avatar);
+response.json(error.stack);
+eval(request.body.expression);
+response.setHeader("Access-Control-Allow-Origin", "*");
+const filename = request.files.avatar.originalname; writeFile(join("uploads", filename), request.files.avatar.data);
+req.body.id && query(req.body.id);
+query(req.body.id);
+eval(req.body.expression);
+request.files.avatar.originalname && writeFile(join("uploads", request.files.avatar.originalname), request.files.avatar.data);

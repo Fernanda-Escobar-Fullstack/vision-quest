@@ -1,0 +1,16 @@
+// Synthetic password and token intentionally logged.
+let result = check "Sensitive values in sample logs" {
+  use monitoring.sensitive_logs;
+  source "backend/logs";
+  options { detect_tokens: true; detect_passwords: true; }
+  expect { sensitive_data_exposed: false; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

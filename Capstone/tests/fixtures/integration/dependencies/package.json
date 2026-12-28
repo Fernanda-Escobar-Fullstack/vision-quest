@@ -1,0 +1,7 @@
+{
+  "name": "visionquest-local-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "preinstall": "echo dummy-install-step" },
+  "dependencies": { "fixture-only-package": "1.0.0" }
+}

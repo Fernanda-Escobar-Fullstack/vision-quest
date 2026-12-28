@@ -1,0 +1,51 @@
+{
+  "name": "vision-quest",
+  "displayName": "Vision Quest Security Language",
+  "description": "Author, validate, run, compile, and inspect Vision Quest security programs.",
+  "version": "1.0.0",
+  "publisher": "vision-quest",
+  "license": "MIT",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Programming Languages", "Linters", "Other"],
+  "keywords": ["security", "dsl", "static-analysis", "wasm", "compiler"],
+  "icon": "resources/icon.png",
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished", "onLanguage:visionquest", "onView:visionQuest.workspace"],
+  "extensionKind": ["workspace"],
+  "scripts": { "compile": "tsc -p tsconfig.json", "package": "vsce package" },
+  "contributes": {
+    "languages": [{ "id": "visionquest", "aliases": ["Vision Quest", "vq"], "extensions": [".vq"], "configuration": "./language-configuration.json" }],
+    "grammars": [{ "language": "visionquest", "scopeName": "source.visionquest", "path": "./syntaxes/visionquest.tmLanguage.json" }],
+    "viewsContainers": { "activitybar": [{ "id": "visionQuest", "title": "Vision Quest", "icon": "resources/activity.svg" }] },
+    "views": { "visionQuest": [{ "id": "visionQuest.workspace", "name": "Security Workspace" }, { "id": "visionQuest.programs", "name": "Vision Quest Programs" }] },
+    "commands": [
+      { "command": "visionQuest.newRule", "title": "Vision Quest: New Security Rule" },
+      { "command": "visionQuest.selectProgram", "title": "Vision Quest: Select Active Program" },
+      { "command": "visionQuest.selectTarget", "title": "Vision Quest: Select Execution Target" },
+      { "command": "visionQuest.toggleOptimization", "title": "Vision Quest: Toggle Optimization" },
+      { "command": "visionQuest.run", "title": "Vision Quest: Run Current Program", "icon": "$(play)" },
+      { "command": "visionQuest.build", "title": "Vision Quest: Build Current Program", "icon": "$(tools)" },
+      { "command": "visionQuest.validate", "title": "Vision Quest: Validate Current Program" },
+      { "command": "visionQuest.openGenerated", "title": "Vision Quest: Open Generated Code" },
+      { "command": "visionQuest.openReport", "title": "Vision Quest: Open Latest Security Report" },
+      { "command": "visionQuest.openDocs", "title": "Vision Quest: Open Developer Guide" },
+      { "command": "visionQuest.checkDependencies", "title": "Vision Quest: Check Toolchain Dependencies" },
+      { "command": "visionQuest.refresh", "title": "Vision Quest: Refresh Workspace", "icon": "$(refresh)" }
+    ],
+    "menus": {
+      "view/title": [{ "command": "visionQuest.run", "when": "view == visionQuest.workspace", "group": "navigation@1" }, { "command": "visionQuest.refresh", "when": "view == visionQuest.programs", "group": "navigation@2" }],
+      "editor/title": [{ "command": "visionQuest.run", "when": "resourceExtname == .vq", "group": "navigation@1" }],
+      "explorer/context": [{ "command": "visionQuest.run", "when": "resourceExtname == .vq", "group": "visionquest@1" }]
+    },
+    "keybindings": [{ "command": "visionQuest.run", "key": "ctrl+alt+r", "mac": "cmd+alt+r", "when": "editorLangId == visionquest" }],
+    "configuration": {
+      "title": "Vision Quest",
+      "properties": {
+        "visionQuest.cliPath": { "type": "string", "default": "src/cli/visionquest.ts", "description": "Workspace-relative path to the Vision Quest CLI entry point." },
+        "visionQuest.nodePath": { "type": "string", "default": "node", "description": "Node.js 22.16+ executable." },
+        "visionQuest.target": { "type": "string", "enum": ["interpreter", "c", "x86", "wasm"], "default": "interpreter", "description": "Default execution target." },
+        "visionQuest.optimize": { "type": "boolean", "default": false, "description": "Enable security-aware AST optimization." }
+      }
+    }
+  }
+}

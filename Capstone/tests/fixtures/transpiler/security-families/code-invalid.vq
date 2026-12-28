@@ -1,0 +1,2 @@
+// An unsupported verifier option must be rejected by semantic validation.
+let outcome = check "sample-code" { use code.command_injection; source "source/safe.ts"; options { languages: ["fixture"]; unknown_configuration_field: true; }  };

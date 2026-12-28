@@ -1,0 +1,13 @@
+// Arithmetic, iteration, and constant folding in one small program.
+let rounds = 3;
+let pointsPerRound = (2 + 3) * 2;
+let total = 0;
+let round = 0;
+
+while (round < rounds) {
+    total = total + pointsPerRound;
+    round = round + 1;
+}
+
+print(total);
+print(rounds - round);

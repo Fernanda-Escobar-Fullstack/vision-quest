@@ -1,0 +1,15 @@
+// Inventory only; not a complete package security certification.
+let result = check "Backend third-party inventory" {
+  use dependencies.third_party;
+  source "backend";
+  options { include_dev_dependencies: false; }
+};
+print(result.status);
+print(result.reason);
+if (result.status == "NOT_VERIFIED") {
+  print("Insufficient evidence: do not approve automatically");
+} else {
+  if (result.status == "FAIL" || result.status == "WARNING") {
+    print("Review the recorded evidence");
+  }
+}

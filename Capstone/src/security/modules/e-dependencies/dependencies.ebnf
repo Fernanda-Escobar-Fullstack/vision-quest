@@ -1,0 +1,46 @@
+// Derived current-catalogue contract profile; not a separate parser.
+// Shared syntax is defined in src/language/grammar/visionquest.ebnf.
+dependencies_verifier_reference = "dependencies", ".", dependencies_verifier_name ;
+dependencies_verifier_name = "vulnerabilities" | "lockfile" | "install_scripts" | "integrity" | "third_party" ;
+
+// dependencies.vulnerabilities: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+dependencies_vulnerabilities_option_entry = "advisory_source", ":", string_config_value, ";" ;
+// advisory_source: {"type":"string","description":"Configured advisory data source or local database reference.","required":false}.
+// Required expectation fields: none.
+dependencies_vulnerabilities_expectation_entry = "critical_vulnerabilities", ":", integer_config_value, ";"
+  | "high_vulnerabilities", ":", integer_config_value, ";" ;
+// critical_vulnerabilities: {"type":"int","description":"Maximum permitted critical advisories.","required":false,"min":0,"comparison":"maximum"}.
+// high_vulnerabilities: {"type":"int","description":"Maximum permitted high advisories.","required":false,"min":0,"comparison":"maximum"}.
+
+// dependencies.lockfile: source=required, target=forbidden, authorization_required=false.
+// Required option fields: lockfile.
+dependencies_lockfile_option_entry = "lockfile", ":", string_config_value, ";" ;
+// lockfile: {"type":"string","description":"Path to the lockfile to validate.","required":true}.
+// Required expectation fields: lockfile_required.
+dependencies_lockfile_expectation_entry = "lockfile_required", ":", boolean_config_value, ";"
+  | "lockfile_consistent", ":", boolean_config_value, ";" ;
+// lockfile_required: {"type":"bool","description":"Whether the lockfile must exist.","required":true}.
+// lockfile_consistent: {"type":"bool","description":"Whether the lockfile must match the manifest.","required":false}.
+
+// dependencies.install_scripts: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+dependencies_install_scripts_option_entry = "package_manager", ":", string_config_value, ";" ;
+// package_manager: {"type":"string","description":"Package manager whose metadata is inspected.","required":false,"allowedValues":["npm"]}.
+// Required expectation fields: none.
+dependencies_install_scripts_expectation_entry = "risky_install_scripts", ":", integer_config_value, ";" ;
+// risky_install_scripts: {"type":"int","description":"Maximum permitted risky installation scripts.","required":false,"min":0,"comparison":"maximum"}.
+
+// dependencies.integrity: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+// Required expectation fields: integrity_verified.
+dependencies_integrity_expectation_entry = "integrity_verified", ":", boolean_config_value, ";" ;
+// integrity_verified: {"type":"bool","description":"Whether package integrity must be verified.","required":true}.
+
+// dependencies.third_party: source=required, target=forbidden, authorization_required=false.
+// Required option fields: none.
+dependencies_third_party_option_entry = "include_dev_dependencies", ":", boolean_config_value, ";" ;
+// include_dev_dependencies: {"type":"bool","description":"Include development dependencies in the inventory.","required":false}.
+// Required expectation fields: none.
+dependencies_third_party_expectation_entry = "components_requiring_review", ":", integer_config_value, ";" ;
+// components_requiring_review: {"type":"int","description":"Maximum permitted components requiring review.","required":false,"min":0,"comparison":"maximum"}.

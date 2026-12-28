@@ -1,0 +1,2 @@
+// An unsupported verifier option must be rejected by semantic validation.
+let outcome = check "sample-monitoring" { use monitoring.alerts; source "source/safe.ts"; options { evidence_ref: "fixture"; unknown_configuration_field: true; } expect { security_alerts_configured: true; } };
