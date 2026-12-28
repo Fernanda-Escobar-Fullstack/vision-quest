@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" role="img" aria-labelledby="title desc">
+<title id="title">Vision Quest reviews TaskFlow source</title>
+<desc id="desc">A policy selects frontend and backend folders. The Vision Quest engine evaluates evidence and returns findings. The example prints REVIEW when the policy does not pass.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#64748b"/></marker></defs>
+<rect width="960" height="370" rx="18" fill="#0f172a"/>
+<g font-family="system-ui, sans-serif">
+<text x="28" y="39" fill="#f8fafc" font-size="21" font-weight="700">From policy to decision</text>
+<text x="28" y="62" fill="#94a3b8" font-size="13">TaskFlow · local source review</text>
+<g stroke="#334155" stroke-width="1.5">
+<rect x="28" y="91" width="204" height="222" rx="12" fill="#1e293b"/>
+<rect x="270" y="91" width="204" height="222" rx="12" fill="#1e293b"/>
+<rect x="512" y="91" width="204" height="222" rx="12" fill="#1e293b"/>
+<rect x="754" y="91" width="178" height="222" rx="12" fill="#292524" stroke="#a16207"/>
+</g>
+<g font-size="12" font-weight="700" fill="#5eead4">
+<text x="44" y="119">01 · POLICY</text><text x="286" y="119">02 · EVIDENCE</text><text x="528" y="119">03 · EVALUATION</text>
+</g>
+<text x="770" y="119" fill="#fbbf24" font-size="12" font-weight="700">04 · DECISION</text>
+<g fill="#f8fafc" font-size="17" font-weight="600">
+<text x="44" y="151">.vq program</text><text x="286" y="151">TaskFlow files</text><text x="528" y="151">Security engine</text><text x="770" y="151">Policy result</text>
+</g>
+<g fill="#cbd5e1" font-size="13">
+<text x="44" y="181">Select a verifier</text><text x="44" y="201">and expected limit.</text>
+<text x="286" y="181">frontend/src</text><text x="286" y="201">backend/src</text>
+<text x="528" y="181">Inspect selected</text><text x="528" y="201">sources and compare</text><text x="528" y="221">with expectations.</text>
+<text x="770" y="181">Count findings</text><text x="770" y="201">and passed checks.</text>
+</g>
+<g font-family="monospace" font-size="12" fill="#99f6e4">
+<text x="44" y="263">secrets.hardcoded</text><text x="286" y="263">local files</text><text x="528" y="263">PASS / FAIL / …</text>
+</g>
+<rect x="770" y="240" width="145" height="37" rx="7" fill="#78350f"/>
+<text x="842" y="264" text-anchor="middle" fill="#fde68a" font-size="16" font-weight="700">REVIEW</text>
+<g stroke="#64748b" stroke-width="2" marker-end="url(#arrow)">
+<path d="M233 202 H266"/><path d="M475 202 H508"/><path d="M717 202 H750"/>
+</g>
+<text x="28" y="343" fill="#94a3b8" font-size="13">Example decision when findings or incomplete checks prevent approval.</text>
+</g>
+</svg>
